@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentic_web_base",
+      "front_man": "stock_assistant",
+      "aliases": [
+        "agentic_web_base",
+        "stock_assistant"
+      ],
+      "url": "agentic_web_base"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

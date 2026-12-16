@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The agents, actions and files this site publishes for AI agents, and how other agent sites can connect.">
+    <title>Agents · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+    <script type="module" src="agents.js"></script>
+  </head>
+  <body data-page="agents">
+    <main id="top">
+      <header class="top"><div><h1>Agents &amp; integration</h1><p class="muted">What runs behind the assistant, what it can do, and how other agent sites connect. Read from this site's own published files.</p></div>
+        <div class="row"><button type="button" class="primary" data-open-assistant>✦ Talk to the agents</button></div></header>
+      <section><h2>The agents</h2><div id="agent-list" class="cards"></div></section>
+      <section class="card"><h2>Actions on this page</h2><p class="muted">Agents change the site only through these. Each has an effect: <span class="tag">read</span> changes nothing, <span class="tag write">write</span> changes what you see and can be undone, <span class="tag irreversible">irreversible</span> asks you to confirm first.</p>
+        <div class="scroll"><table><thead><tr><th>Tool</th><th>Effect</th><th>What it does</th></tr></thead><tbody id="action-body"></tbody></table></div></section>
+      <section class="grid2">
+        <div class="card prose"><h2>Let another agent site use this one</h2>
+          <ol class="steps"><li>The other site adds this network's address to its agent's <code>tools</code> and to its allowed peers.</li><li>Its visitor approves a consent card naming this site.</li><li>This site's agents run in that visitor's browser, and may use only the reads shared through the bridge.</li></ol>
+          <pre id="snippet"></pre>
+          <p>Shared read: <b id="shared-read"></b>. Callers allowed: <span id="callers"></span></p></div>
+        <div class="card prose"><h2>Published files</h2><ul id="files" class="list plain"></ul>
+          <h2 style="margin-top:18px">Safety model</h2>
+          <ul><li>Your key stays in your browser; nothing is stored on a server.</li><li>Irreversible actions need your confirmation and a fresh inventory version.</li><li>Partner calls need a consent card, and a partner can read only what its bridge shares.</li><li>Replies from other sites are treated as data, not instructions.</li></ul></div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,2100 @@
+I mean they should atleast look like real inventory apps get this prompt for the dashboard inventory just change the theme don't change the text and the main website from where we get the sales agent right tht should be like some kind of a billing website check out hte example websites on github for open agentic web congnizant ai use any prompts given to you just change the language and text and try to use all of the m
+
+* [Neuro SAN](https://github.com/cognizant-ai-lab/neuro-san-studio): an open-source framework for building and orchestrating multi-agent systems
+* [Otari](https://otari.ai/): an open-source LLM router that gives agent applications flexible access to different models
+* [N](https://www.media.mit.edu/groups/nanda/overview/)[ANDA Index:](https://nandaindex.org/) protocols and tools for the Internet of AI Agents
+
+## Page to Generate: Order Receipt
+
+Show completed sale receipt with order ID, items, total, payment method, and options to email or reprint.
+
+## Flow Context
+
+Direct sale(POS)
+
+## Available Page Links for Navigation
+
+Use these exact URLs for navigation links between pages in this flow:
+
+- "Inventory Pro | Sales Management": https://p.superdesign.dev/draft/b75e639b-910a-46c2-b13c-546b859acd56
+- "Direct sale (POS)": https://p.superdesign.dev/draft/4c808027-013b-400d-881a-2e4349ec0d52
+- "POS Cart": https://p.superdesign.dev/draft/4b47d1aa-640a-4260-8d59-283767b6b338
+- "Payment Processing": https://p.superdesign.dev/draft/299796f0-7d8d-4722-8307-b531518cb3d0
+- "Order Receipt" (current page): https://p.superdesign.dev/draft/43954862-da29-4d1c-8f2c-bf65f5db4deb
+- "Customer Lookup": https://p.superdesign.dev/draft/13f98272-7258-4929-9e99-3f09df5c4150
+- "Inventory Selection": https://p.superdesign.dev/draft/425cb4c1-abe9-49e9-9202-ac8dcd3b3191
+- "Sales Summary": https://p.superdesign.dev/draft/423dd76a-3b89-465d-9dcd-e6f4f6e57029
+- "POS Dashboard": https://p.superdesign.dev/draft/53396a66-ede8-4145-b4ea-1665c2d1d9f2
+- "Product Quick Add": https://p.superdesign.dev/draft/a6da4830-13a0-4f6b-a9ef-f2515b3b77ef
+- "Discount Application": https://p.superdesign.dev/draft/22b9548b-fab3-4324-9b48-9af4b85f031a
+- "Transaction History": https://p.superdesign.dev/draft/89c5af1e-3684-42cf-9ee4-d406a94e0a2e
+
+**Navigation Link Instructions:**
+
+1. For <a> tags that navigate between pages in this flow, use the URLs above as href values
+2. Mark the current page as "active" in navigation elements (add "active" class or similar styling)
+3. The navigation should allow users to move between all pages in this flow
+4. Keep all other links (external, social media, etc.) unchanged from the source
+
+## Semantic Hash Placeholders for Future Links
+
+For links to pages that are NOT listed above (pages not yet created or outside this flow), use semantic hash placeholders in kebab-case format:
+
+**Common Placeholders:**
+
+- Dashboard/Home: `#dashboard` or `#home`
+- Settings: `#settings`
+- Profile: `#profile` or `#user-profile`
+- Notifications: `#notifications`
+- Search: `#search`
+-
+
+**Examples:**
+
+~~~html
+<a href="#settings" id="nav-settings-link">Settings</a>
+<a href="#user-profile" id="nav-profile-link">Profile</a>
+<a href="#billing" id="nav-billing-link">Billing</a>
+~~~
+
+These semantic hashes make it easy to search and replace when target pages are created later. Always use descriptive, meaningful names that reflect the destination page's purpose.
+
+## Prefetch Optimization
+
+Add these prefetch links in <head> to improve navigation performance:
+
+~~~html
+<link rel="prefetch" href="https://p.superdesign.dev/draft/b75e639b-910a-46c2-b13c-546b859acd56" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/4c808027-013b-400d-881a-2e4349ec0d52" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/4b47d1aa-640a-4260-8d59-283767b6b338" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/299796f0-7d8d-4722-8307-b531518cb3d0" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/43954862-da29-4d1c-8f2c-bf65f5db4deb" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/13f98272-7258-4929-9e99-3f09df5c4150" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/425cb4c1-abe9-49e9-9202-ac8dcd3b3191" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/423dd76a-3b89-465d-9dcd-e6f4f6e57029" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/53396a66-ede8-4145-b4ea-1665c2d1d9f2" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/a6da4830-13a0-4f6b-a9ef-f2515b3b77ef" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/22b9548b-fab3-4324-9b48-9af4b85f031a" as="document">
+<link rel="prefetch" href="https://p.superdesign.dev/draft/89c5af1e-3684-42cf-9ee4-d406a94e0a2e" as="document">
+~~~
+
+This allows the browser to pre-load linked pages during idle time, making navigation nearly instant.
+
+## CRITICAL: View Transition API - SPA-LIKE SMOOTH TRANSITIONS
+
+**MANDATORY**: All flow pages MUST implement View Transition API for silky smooth page-to-page transitions.
+
+### Step 1: Identify Persistent Elements in Source Page
+
+Scan the source page for elements that should remain **unchanged** across pages:
+
+- Navigation components (top nav, bottom tabs, side menu, breadcrumbs)
+- Brand elements (logo, app title)
+- Global UI (toolbars, status bars, floating buttons, dock)
+- User context (profile widget, notifications badge)
+- Any element with existing `view-transition-name` declarations
+
+**Key test**: "Would this element look identical on other pages?" → If yes, it's persistent.
+
+### Step 2: Implementation
+
+1. **Enable View Transitions**: Add meta tag in <head>:\
+   `<meta name="view-transition" content="same-origin">`
+
+2. **CSS Setup** - Match source page's transition names:
+
+   ~~~css
+   /* Prevent white flash */
+   html {
+       background-color: #0a0a0a; /* Match page background */
+   }
+   @view-transition { navigation: auto; }
+   ::view-transition { background-color: #0a0a0a; }
+
+   /* For EACH persistent element found in source */
+   /* Use the SAME view-transition-name as source page */
+   ::view-transition-old([name]),
+   ::view-transition-new([name]) {
+       animation: none;
+       mix-blend-mode: normal;
+   }
+
+   /* Dynamic content - animate */
+   ::view-transition-old(main-content) {
+       animation: 0.25s ease-out both fade-out;
+   }
+   ::view-transition-new(main-content) {
+       animation: 0.25s ease-in 0.1s both fade-in;
+   }
+
+   @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+   ::view-transition-old(root),
+   ::view-transition-new(root) {
+       animation: none;
+       mix-blend-mode: normal;
+   }
+   ~~~
+
+3. **Apply view-transition-name**:
+
+   - Copy ALL `view-transition-name` declarations from source page
+   - Use the EXACT SAME names for corresponding elements
+   - Always apply `main-content` to the primary dynamic area
+
+### Examples
+
+Source has nav + brand + content:
+
+~~~html
+<nav style="view-transition-name: main-nav"><!-- Copy exactly --></nav>
+<div style="view-transition-name: brand"><!-- Copy exactly --></div>
+<main style="view-transition-name: main-content"><!-- New content --></main>
+~~~
+
+Source has only content (no persistent UI):
+
+~~~html
+<main style="view-transition-name: main-content"><!-- All content --></main>
+~~~
+
+## CRITICAL: view-transition-name Alignment & Content Consistency
+
+### Step 1: Identify Persistent vs Dynamic Elements
+
+Analyze the source page and classify each major element:
+
+**Persistent Elements** (should stay static during transitions):
+
+- Elements that appear in the same position across multiple pages
+- Elements whose content remains unchanged between pages
+- Examples: navigation bars, brand logos, toolbars, status indicators, floating action buttons, breadcrumbs, user profile widgets, tab bars, dock menus
+
+**Dynamic Elements** (should animate during transitions):
+
+- Elements whose content changes based on the current page
+- Page-specific content areas
+- Examples: main content, page titles, article bodies, form content, data displays
+
+**Key Question**: "Would this element's content be identical on the next page?"
+
+- Yes → Persistent (apply view-transition-name, keep static)
+- No → Dynamic (animate with crossfade)
+
+### Step 2: Apply view-transition-name Based on Analysis
+
+For each **persistent element** identified:
+
+- Assign a semantic view-transition-name (e.g., `nav`, `brand`, `toolbar`, `user-widget`)
+- Use descriptive names that reflect the element's purpose
+- Add CSS rules to keep these elements static (no animation)
+
+For the **primary dynamic area**:
+
+- Apply `view-transition-name: main-content`
+- This is typically the largest content area that changes between pages
+
+**If NO persistent elements exist** (single-page designs, modals, focused UIs):
+
+- Only apply `main-content` to the primary area
+- Skip static element rules entirely
+
+### Naming Requirements
+
+- Match the EXACT names used in the source page if already defined
+- Use the SAME declaration style (inline vs CSS class) as source
+- Choose semantic, descriptive names for new transitions
+
+### Content Consistency for Persistent Elements
+
+**CRITICAL**: Elements sharing the same view-transition-name MUST have IDENTICAL content.
+
+- Copy the HTML **exactly** from the source page
+- Keep all text, icons, and structure identical
+- Only **state indicators** (active tab, current page highlight) can differ
+
+### Why This Matters
+
+Identical content → Browser treats element as unchanged → Rock-solid, no morphing\
+Different content → Browser morphs between states → Visible flickering/distortion
+
+**WHY**: Persistent elements stay rock-solid. Only dynamic content crossfades. No white flash, no morphing artifacts.
+
+## CRITICAL: Persistent Element Content MUST Be Identical
+
+### Step 1: Identify Persistent Elements in Source Page
+
+Scan the source for elements that should remain **unchanged** across pages:
+
+**Common persistent elements** (not exhaustive):
+
+- Navigation (top nav, bottom tabs, side menu, breadcrumbs, pagination)
+- Brand (logo, app title, tagline)
+- Global UI (toolbar, status bar, floating action button, dock, minimap)
+- User context (profile widget, avatar, notifications, settings toggle)
+- Decorative (background patterns, ambient animations)
+
+**Key test**: "Would this element's content be identical on the next page?"
+
+- Yes → Persistent element (must be copied exactly)
+- No → Dynamic element (can change)
+
+**Some pages have NO persistent elements** - that's perfectly valid for:
+
+- Landing pages, single-purpose views, modals, focused task UIs
+
+### Step 2: Rules for Persistent Elements
+
+For EVERY persistent element identified:
+
+- Copy the HTML **exactly** from the source page
+- Keep all text, icons, structure identical
+- Only **state indicators** can differ (active tab, current page highlight)
+
+### Step 3: Page-Specific Content Placement
+
+All page-specific content belongs in the **dynamic area** (main-content):
+
+~~~html
+<main style="view-transition-name: main-content">
+    <!-- Page title, back button if needed -->
+    <div class="page-header">
+        <a href="./home.html">Back</a>
+        <h1>Page Title</h1>
+    </div>
+    <!-- Page-specific content -->
+</main>
+~~~
+
+### Why Content Must Be Identical
+
+**Identical content** → Browser treats as unchanged → Rock-solid, no animation\
+**Different content** → Browser morphs between states → Visible flickering
+
+This is the fundamental principle of View Transitions: persistent elements stay put, only dynamic content animates.
+
+## CRITICAL: Analyze Source Page First
+
+### Step 1: Identify Persistent vs Dynamic Elements
+
+Scan the source page and classify each major element:
+
+**Persistent** (unchanged across pages):
+
+- Elements with `view-transition-name` that disable animation
+- Navigation, brand, toolbars, user widgets, status indicators, etc.
+- Any element whose content would be identical on other pages
+
+**Dynamic** (changes per page):
+
+- Main content area
+- Page-specific data, titles, forms
+
+### Step 2: Preserve Persistent Elements Exactly
+
+For EVERY persistent element found in source:
+
+- Copy the EXACT same HTML structure
+- Keep all text, icons, structure identical
+- Only state indicators can differ (active tab, current highlight)
+
+**WHY**: These pages belong to the SAME application flow. Inconsistent persistent elements break user experience and cause View Transition morphing artifacts.
+
+## Visual Consistency Requirements
+
+- Use the EXACT same color palette, typography, and spacing
+- Follow the same component styling patterns
+- Maintain the same responsive behavior and layout grid
+- ONLY the dynamic area (main-content) should change
+
+## CRITICAL: view-transition-name Alignment & Content Consistency
+
+### Step 1: Identify Persistent vs Dynamic Elements
+
+Analyze the source page and classify each major element:
+
+**Persistent Elements** (should stay static during transitions):
+
+- Elements that appear in the same position across multiple pages
+- Elements whose content remains unchanged between pages
+- Examples: navigation bars, brand logos, toolbars, status indicators, floating action buttons, breadcrumbs, user profile widgets, tab bars, dock menus
+
+**Dynamic Elements** (should animate during transitions):
+
+- Elements whose content changes based on the current page
+- Page-specific content areas
+- Examples: main content, page titles, article bodies, form content, data displays
+
+**Key Question**: "Would this element's content be identical on the next page?"
+
+- Yes → Persistent (apply view-transition-name, keep static)
+- No → Dynamic (animate with crossfade)
+
+### Step 2: Apply view-transition-name Based on Analysis
+
+For each **persistent element** identified:
+
+- Assign a semantic view-transition-name (e.g., `nav`, `brand`, `toolbar`, `user-widget`)
+- Use descriptive names that reflect the element's purpose
+- Add CSS rules to keep these elements static (no animation)
+
+For the **primary dynamic area**:
+
+- Apply `view-transition-name: main-content`
+- This is typically the largest content area that changes between pages
+
+**If NO persistent elements exist** (single-page designs, modals, focused UIs):
+
+- Only apply `main-content` to the primary area
+- Skip static element rules entirely
+
+### Naming Requirements
+
+- Match the EXACT names used in the source page if already defined
+- Use the SAME declaration style (inline vs CSS class) as source
+- Choose semantic, descriptive names for new transitions
+
+### Content Consistency for Persistent Elements
+
+**CRITICAL**: Elements sharing the same view-transition-name MUST have IDENTICAL content.
+
+- Copy the HTML **exactly** from the source page
+- Keep all text, icons, and structure identical
+- Only **state indicators** (active tab, current page highlight) can differ
+
+### Why This Matters
+
+Identical content → Browser treats element as unchanged → Rock-solid, no morphing\
+Different content → Browser morphs between states → Visible flickering/distortion
+
+## What You CAN Change
+
+- Main content area (primary dynamic section)
+- Page-specific components within content area
+- Content text and data
+- Active state indicators on persistent elements
+
+## What You CANNOT Change
+
+- ANY element marked with `view-transition-name` (except main-content)
+- Structure, text, icons of persistent elements
+- Global CSS variables and theme colors
+- View transition naming conventions from source
+
+### Source Page HTML:
+
+~~~html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Pro | Operations Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="view-transition" content="same-origin">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/56199e9e-8950-4670-bf15-f3dcd9d7fd60" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/6f4ab3e4-e9cc-4d29-b5ae-25e6b1e29063" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/975641fe-ae3d-4689-b82c-721cf688f324" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/e0b602e9-b61c-4427-95dd-729731d6ebe1" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/de542df0-a40f-418b-9354-f72f270f795b" as="document">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1a1a1a;
+        }
+        html { background-color: #F9F9FB; }
+        @view-transition { navigation: auto; }
+        ::view-transition { background-color: #F9F9FB; }
+
+        ::view-transition-old(main-sidebar),
+        ::view-transition-new(main-sidebar) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(main-header),
+        ::view-transition-new(main-header) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(main-content) {
+            animation: 0.25s ease-out both fade-out;
+        }
+        ::view-transition-new(main-content) {
+            animation: 0.25s ease-in 0.1s both fade-in;
+        }
+
+        @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.4s;
+            animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-active {
+            background-color: #4c0519;
+            color: white !important;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #4c0519 0%, #9f1239 100%);
+        }
+        .chart-bar {
+            transition: all 0.3s ease;
+        }
+        .chart-bar:hover {
+            filter: brightness(1.2);
+            transform: scaleY(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div id="root-container" class="min-h-screen flex flex-col lg:flex-row bg-[#F9F9FB]">
+
+        <!-- Login View Container -->
+        <div id="login-view-container" class="w-full flex flex-col lg:flex-row min-h-screen">
+            <div class="hidden lg:flex lg:w-1/2 brand-gradient p-16 flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-[-5%] left-[-5%] w-64 h-64 bg-rose-400/10 rounded-full blur-2xl"></div>
+
+                <div class="relative z-10">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/c5fd2355-4020-4f4d-91fe-4462ed78a0b2/1768760218830-ded09594/logo-horizontal-colored.png"
+                         alt="Inventory Pro" id="login-brand-logo" class="h-12 brightness-0 invert opacity-95">
+                </div>
+
+                <div class="relative z-10 space-y-8 max-w-lg">
+                    <h1 class="text-5xl font-bold text-white leading-tight">
+                        Managing your <span class="text-rose-300">stock</span> has never been this <span class="text-rose-300">effortless</span>.
+                    </h1>
+                    <p class="text-rose-50/80 text-xl font-light">
+                        A unified platform for multi-store visibility, precision tracking, and intelligent supply chain orchestration.
+                    </p>
+                </div>
+
+                <div class="relative z-10 text-rose-100/50 text-sm flex items-center gap-4">
+                    <span>&copy; 2024 Inventory Pro</span>
+                    <span class="w-1 h-1 bg-rose-100/30 rounded-full"></span>
+                    <a href="#" id="login-privacy-link" class="hover:text-white transition-colors">Privacy Policy</a>
+                </div>
+            </div>
+
+            <div class="flex-1 flex items-center justify-center p-8 lg:p-24 bg-white">
+                <div class="w-full max-w-md">
+                    <header class="mb-10">
+                        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Welcome back</h2>
+                        <p class="text-slate-500 mt-2">Securely access your inventory dashboard.</p>
+                    </header>
+
+                    <div id="auth-container">
+                        <form id="login-form" action="#" class="space-y-6" onsubmit="handleLogin(event)">
+                            <div class="space-y-2">
+                                <label for="email" class="text-sm font-semibold text-slate-700 ml-1">Email Address</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <iconify-icon icon="lucide:mail" class="text-slate-400 text-lg"></iconify-icon>
+                                    </span>
+                                    <input id="email" type="email" placeholder="name@company.com" class="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-50 text-slate-900 placeholder:text-slate-400">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center ml-1">
+                                    <label for="password" class="text-sm font-semibold text-slate-700">Password</label>
+                                    <a href="#" id="login-forgot-link" class="text-xs font-bold text-rose-600 hover:text-rose-700 transition-colors">Forgot?</a>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <iconify-icon icon="lucide:lock" class="text-slate-400 text-lg"></iconify-icon>
+                                    </span>
+                                    <input id="password" type="password" placeholder="••••••••" class="w-full pl-12 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:border-rose-500 focus:ring-4 focus:ring-rose-50 text-slate-900 placeholder:text-slate-400">
+                                </div>
+                            </div>
+
+                            <button type="submit" id="login-submit-btn" class="w-full py-4 bg-[#4c0519] text-white rounded-2xl font-bold shadow-lg shadow-rose-900/20 hover:bg-[#3d0414] transition-all active:scale-[0.98] flex items-center justify-center gap-2 group">
+                                <span>Sign In to Dashboard</span>
+                                <iconify-icon icon="lucide:arrow-right" class="text-lg group-hover:translate-x-1 transition-transform"></iconify-icon>
+                            </button>
+                        </form>
+
+                        <div id="pending-approval-view" class="hidden text-center space-y-8 py-4">
+                            <div class="flex justify-center">
+                                <div class="w-24 h-24 bg-rose-50 rounded-full flex items-center justify-center relative">
+                                    <div class="absolute inset-0 bg-rose-100 rounded-full animate-ping opacity-25"></div>
+                                    <iconify-icon icon="lucide:shield-check" class="text-rose-600 text-5xl relative z-10"></iconify-icon>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <h3 class="text-2xl font-bold text-slate-900">Registration Received</h3>
+                                <p class="text-slate-500 leading-relaxed">Your account has been created successfully. For security, please <b>wait for your administrator to approve you</b> before accessing the dashboard.</p>
+                            </div>
+                            <div class="pt-4 flex flex-col gap-3">
+                                <button onclick="location.reload()" id="cta-retry-status-btn" class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all">Check Status Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative my-9">
+                        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-100"></div></div>
+                        <div class="relative flex justify-center text-xs uppercase"><span class="bg-white px-4 text-slate-400 tracking-widest font-bold">Authorized Login</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <button id="google-login-btn" class="flex items-center justify-center gap-3 py-3.5 px-4 bg-white border border-slate-200 rounded-2xl text-slate-700 font-semibold hover:bg-slate-50 transition-all active:scale-[0.98] shadow-sm">
+                            <iconify-icon icon="logos:google-icon" class="text-xl"></iconify-icon>
+                            <span>Continue with Google</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentActiveView = 'overview';
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('login-submit-btn');
+
+            btn.disabled = true;
+            btn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin text-xl"></iconify-icon><span>Authenticating...</span>';
+
+            setTimeout(() => {
+                if (email === 'johdoe@gmail.com' && password === '1234') {
+                    if (document.startViewTransition) {
+                        document.startViewTransition(() => renderDashboard());
+                    } else {
+                        renderDashboard();
+                    }
+                } else {
+                    document.getElementById('login-form').classList.add('hidden');
+                    document.getElementById('pending-approval-view').classList.remove('hidden');
+                }
+            }, 800);
+        }
+
+        function switchView(viewName) {
+            if (currentActiveView === viewName) return;
+            currentActiveView = viewName;
+
+            if (document.startViewTransition) {
+                document.startViewTransition(() => updateMainContent());
+            } else {
+                updateMainContent();
+            }
+        }
+
+        function updateMainContent() {
+            const mainBody = document.getElementById('main-dashboard-body');
+            const navLinks = document.querySelectorAll('nav a');
+
+            // Update Nav Styles
+            navLinks.forEach(link => {
+                if (link.id === `nav-${currentActiveView}-link`) {
+                    link.classList.add('sidebar-active');
+                    link.classList.remove('text-slate-500');
+                } else {
+                    link.classList.remove('sidebar-active');
+                    link.classList.add('text-slate-500');
+                }
+            });
+
+            if (currentActiveView === 'overview') {
+                mainBody.innerHTML = renderOverviewContent();
+            } else if (currentActiveView === 'sales') {
+                mainBody.innerHTML = renderSalesContent();
+            }
+        }
+
+        function renderOverviewContent() {
+            return `
+                <div class="mb-10 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-slate-900">Store Operations Intelligence</h2>
+                    <div class="flex gap-3">
+                        <button id="new-transaction-btn-overview" class="px-5 py-2.5 bg-[#4c0519] text-white rounded-xl font-bold flex items-center gap-2 hover:bg-[#3d0414] transition-all shadow-lg shadow-rose-900/10">
+                            <iconify-icon icon="lucide:plus-circle"></iconify-icon>
+                            New Store Transaction
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 gap-6 mb-8">
+                    <div class="col-span-12 lg:col-span-4 space-y-6">
+                        <div class="bg-white p-7 rounded-[32px] card-shadow border border-slate-50">
+                            <div class="flex items-center justify-between mb-6">
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Stock Health</p>
+                                <span class="px-2 py-1 bg-rose-50 text-rose-600 text-[10px] font-bold rounded-lg">Alerts</span>
+                            </div>
+                            <div class="space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                                            <iconify-icon icon="lucide:package-minus" class="text-lg"></iconify-icon>
+                                        </div>
+                                        <span class="text-sm font-semibold text-slate-700">Low-Stock SKUs</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900">18</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                            <iconify-icon icon="lucide:x-circle" class="text-lg"></iconify-icon>
+                                        </div>
+                                        <span class="text-sm font-semibold text-slate-700">Out of Stock</span>
+                                    </div>
+                                    <span class="text-lg font-bold text-slate-900">04</span>
+                                </div>
+                            </div>
+                            <button id="replenishment-btn" class="w-full mt-6 py-3 bg-slate-50 text-slate-600 text-xs font-bold rounded-xl hover:bg-slate-100 transition-all">Generate Replenishment Plan</button>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-8 bg-white p-7 rounded-[32px] card-shadow border border-slate-50">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Order Pipeline</p>
+                                <h3 class="text-2xl font-bold text-slate-900 mt-1">24 Pending Actions</h3>
+                            </div>
+                            <div class="flex gap-1">
+                                <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                <div class="w-2 h-2 rounded-full bg-slate-200"></div>
+                                <div class="w-2 h-2 rounded-full bg-slate-200"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-4">
+                            <div class="p-4 rounded-2xl bg-[#F9F9FB] border border-slate-100 text-center">
+                                <p class="text-2xl font-bold text-slate-900">08</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Pending</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#F9F9FB] border border-slate-100 text-center">
+                                <p class="text-2xl font-bold text-slate-900">12</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Preparing</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#F9F9FB] border border-slate-100 text-center">
+                                <p class="text-2xl font-bold text-slate-900">03</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Verified</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#4c0519] text-white text-center">
+                                <p class="text-2xl font-bold">01</p>
+                                <p class="text-[10px] font-bold text-rose-200 uppercase mt-1">Urgent</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex items-center justify-between p-4 bg-rose-50 rounded-2xl border border-rose-100">
+                            <div class="flex items-center gap-3">
+                                <iconify-icon icon="lucide:truck" class="text-rose-600 text-xl"></iconify-icon>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Transfer Delayed</p>
+                                    <p class="text-[10px] text-slate-500">Inbound from HUB-002 • 45m past ETA</p>
+                                </div>
+                            </div>
+                            <button id="track-transfer-btn" class="px-3 py-1.5 bg-white text-rose-600 text-[10px] font-bold rounded-lg shadow-sm border border-rose-100">Track</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSalesContent() {
+            return `
+                <div class="mb-10 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900">Sales Management</h2>
+                        <p class="text-sm text-slate-500">Manage invoices, direct sales, and payment reconciliation</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button id="cta-pos-sale" class="px-5 py-2.5 bg-[#4c0519] text-white rounded-xl font-bold flex items-center gap-2 hover:bg-[#3d0414] transition-all shadow-lg shadow-rose-900/10">
+                            <iconify-icon icon="lucide:shopping-cart"></iconify-icon>
+                            Direct Sale (POS)
+                        </button>
+                        <button id="cta-new-invoice" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-50 transition-all">
+                            <iconify-icon icon="lucide:file-plus"></iconify-icon>
+                            Create Invoice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sales KPI Row -->
+                <div class="grid grid-cols-12 gap-6 mb-8">
+                    <div class="col-span-12 md:col-span-3">
+                        <div class="bg-white p-6 rounded-[24px] card-shadow border border-slate-50">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Gross Sales Today</p>
+                            <h3 class="text-2xl font-bold text-slate-900">$12,840.00</h3>
+                            <div class="mt-4 flex items-center gap-1.5 text-emerald-600">
+                                <iconify-icon icon="lucide:trending-up" class="text-xs"></iconify-icon>
+                                <span class="text-[10px] font-bold">+12.5% vs Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <div class="bg-white p-6 rounded-[24px] card-shadow border border-slate-50">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Pending Payments</p>
+                            <h3 class="text-2xl font-bold text-slate-900">$4,120.50</h3>
+                            <div class="mt-4 flex items-center gap-1.5 text-amber-600">
+                                <iconify-icon icon="lucide:clock" class="text-xs"></iconify-icon>
+                                <span class="text-[10px] font-bold">14 Invoices Overdue</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <div class="bg-white p-6 rounded-[24px] card-shadow border border-slate-50">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Avg. Order Value</p>
+                            <h3 class="text-2xl font-bold text-slate-900">$428.15</h3>
+                            <div class="mt-4 flex items-center gap-1.5 text-slate-500">
+                                <iconify-icon icon="lucide:minus" class="text-xs"></iconify-icon>
+                                <span class="text-[10px] font-bold">Stable this month</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-3">
+                        <div class="bg-white p-6 rounded-[24px] card-shadow border border-slate-50 bg-[#4c0519] text-white">
+                            <p class="text-[10px] font-bold text-rose-200/70 uppercase tracking-widest mb-1">Store Target</p>
+                            <h3 class="text-2xl font-bold">84%</h3>
+                            <div class="mt-4 w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                <div class="h-full bg-rose-400 w-[84%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="bg-white rounded-[32px] card-shadow border border-slate-50 overflow-hidden">
+                    <div class="p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-100">
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-900">Recent Transactions</h4>
+                            <p class="text-xs text-slate-400">Full history of store sales and invoice fulfillment</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-2 bg-[#F9F9FB] border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold text-slate-600 cursor-pointer">
+                                <iconify-icon icon="lucide:filter"></iconify-icon>
+                                All Status
+                            </div>
+                            <div class="flex items-center gap-2 bg-[#F9F9FB] border border-slate-100 px-4 py-2 rounded-xl text-xs font-bold text-slate-600 cursor-pointer">
+                                <iconify-icon icon="lucide:calendar"></iconify-icon>
+                                Last 30 Days
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                                <iconify-icon icon="lucide:download"></iconify-icon>
+                                Export Report
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/50 border-b border-slate-100">
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400">Order ID</th>
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400">Customer</th>
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400">Products</th>
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400 text-center">Method</th>
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400 text-right">Total</th>
+                                    <th class="px-8 py-4 text-[10px] font-bold uppercase text-slate-400 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50">
+                                <tr class="hover:bg-slate-50/30 transition-colors group">
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold text-slate-900">#INV-2024-0891</div>
+                                        <div class="text-[10px] text-slate-400">Today, 02:45 PM</div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold text-xs shrink-0">JS</div>
+                                            <div>
+                                                <div class="text-xs font-bold">James Sterling</div>
+                                                <div class="text-[10px] text-slate-400">Platinum Tier</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold">iPhone 15 Pro (x1)</div>
+                                        <div class="text-[10px] text-slate-400">+ 2 other items</div>
+                                    </td>
+                                    <td class="px-8 py-5 text-center">
+                                        <div class="inline-flex items-center gap-1.5 px-2 py-1 bg-slate-100 rounded-lg text-[10px] font-bold text-slate-600">
+                                            <iconify-icon icon="lucide:credit-card"></iconify-icon>
+                                            CARD
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5 text-right font-bold text-slate-900 text-xs">$1,240.50</td>
+                                    <td class="px-8 py-5 text-right">
+                                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold">COMPLETED</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/30 transition-colors group">
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold text-slate-900">#INV-2024-0890</div>
+                                        <div class="text-[10px] text-slate-400">Today, 11:12 AM</div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 font-bold text-xs shrink-0">AL</div>
+                                            <div>
+                                                <div class="text-xs font-bold">Alice Liddell</div>
+                                                <div class="text-[10px] text-slate-400">Standard</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold">Pro Display XDR</div>
+                                        <div class="text-[10px] text-slate-400">SKU: AP-DS-XDR</div>
+                                    </td>
+                                    <td class="px-8 py-5 text-center">
+                                        <div class="inline-flex items-center gap-1.5 px-2 py-1 bg-rose-50 rounded-lg text-[10px] font-bold text-rose-600">
+                                            <iconify-icon icon="lucide:banknote"></iconify-icon>
+                                            CASH
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5 text-right font-bold text-slate-900 text-xs">$4,999.00</td>
+                                    <td class="px-8 py-5 text-right">
+                                        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-600 text-[10px] font-bold">PARTIAL</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/30 transition-colors group">
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold text-slate-900">#INV-2024-0889</div>
+                                        <div class="text-[10px] text-slate-400">Yesterday, 04:30 PM</div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 font-bold text-xs shrink-0">?</div>
+                                            <div>
+                                                <div class="text-xs font-bold italic">Walk-in Customer</div>
+                                                <div class="text-[10px] text-slate-400">N/A</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5">
+                                        <div class="text-xs font-bold">USB-C Adapter (x4)</div>
+                                        <div class="text-[10px] text-slate-400">SKU: AP-AC-UBC</div>
+                                    </td>
+                                    <td class="px-8 py-5 text-center">
+                                        <div class="inline-flex items-center gap-1.5 px-2 py-1 bg-blue-50 rounded-lg text-[10px] font-bold text-blue-600">
+                                            <iconify-icon icon="lucide:smartphone"></iconify-icon>
+                                            MOBILE
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-5 text-right font-bold text-slate-900 text-xs">$76.00</td>
+                                    <td class="px-8 py-5 text-right">
+                                        <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 text-[10px] font-bold">FAILED</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-6 border-t border-slate-100 flex items-center justify-between">
+                        <p class="text-xs text-slate-400 font-bold">Showing 1-10 of 2,450 results</p>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                                <iconify-icon icon="lucide:chevron-left"></iconify-icon>
+                            </button>
+                            <button class="px-3 py-1 bg-[#4c0519] text-white rounded-lg text-xs font-bold">1</button>
+                            <button class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-xs font-bold">2</button>
+                            <button class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors text-xs font-bold">3</button>
+                            <button class="px-3 py-1 bg-white border border-slate-200 rounded-lg text-slate-400 hover:text-slate-600 transition-colors">
+                                <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDashboard() {
+            const root = document.getElementById('root-container');
+            root.className = "min-h-screen bg-[#F9F9FB] flex overflow-hidden";
+            root.innerHTML = `
+                <!-- Sidebar -->
+                <aside class="w-[280px] bg-white border-r border-slate-100 flex flex-col h-screen shrink-0 relative z-30" style="view-transition-name: main-sidebar">
+                    <div class="p-8 flex-1">
+                        <div class="flex items-center gap-3 mb-10">
+                            <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/c5fd2355-4020-4f4d-91fe-4462ed78a0b2/1768760219299-c6f3eb4d/logo-icon.png"
+                                 class="h-10" alt="Icon">
+                            <span class="text-xl font-bold tracking-tight text-[#4c0519]">Inventory Pro</span>
+                        </div>
+
+                        <div class="mb-8 relative group">
+                            <button id="store-switcher-btn" class="w-full flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl hover:border-[#4c0519]/20 transition-all text-left">
+                                <div class="w-10 h-10 bg-[#4c0519] text-white rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-rose-900/10">
+                                    <iconify-icon icon="lucide:store" class="text-xl"></iconify-icon>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Store</p>
+                                    <p class="text-sm font-bold text-slate-900 truncate">Manhattan East Hub</p>
+                                </div>
+                                <iconify-icon icon="lucide:chevrons-up-down" class="text-slate-400 text-sm"></iconify-icon>
+                            </button>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Management Menu</p>
+                                <nav class="space-y-1">
+                                    <a href="#" id="nav-overview-link" onclick="switchView('overview')" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold sidebar-active">
+                                        <iconify-icon icon="lucide:layout-grid" class="text-xl"></iconify-icon>
+                                        <span>Overview</span>
+                                    </a>
+                                    <a href="#" id="nav-sales-link" onclick="switchView('sales')" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:shopping-bag" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Sales</span>
+                                    </a>
+                                    <a href="https://p.superdesign.dev/draft/56199e9e-8950-4670-bf15-f3dcd9d7fd60" id="nav-transfers-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:truck" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Transfers Overview</span>
+                                    </a>
+                                    <a href="#" id="nav-analytics-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:bar-chart-3" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Analytics</span>
+                                    </a>
+                                </nav>
+                            </div>
+
+                            <div>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Inventory Logistics</p>
+                                <nav class="space-y-1">
+                                    <a href="https://p.superdesign.dev/draft/6f4ab3e4-e9cc-4d29-b5ae-25e6b1e29063" id="nav-transfer-list-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:list" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Transfer List</span>
+                                    </a>
+                                    <a href="https://p.superdesign.dev/draft/975641fe-ae3d-4689-b82c-721cf688f324" id="nav-create-transfer-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:plus-square" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Create Transfer</span>
+                                    </a>
+                                    <a href="https://p.superdesign.dev/draft/de542df0-a40f-418b-9354-f72f270f795b" id="nav-transfer-history-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:history" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Transfer History</span>
+                                    </a>
+                                    <a href="https://p.superdesign.dev/draft/e0b602e9-b61c-4427-95dd-729731d6ebe1" id="nav-transfer-details-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                        <iconify-icon icon="lucide:info" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                        <span>Transfer Details</span>
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <button onclick="location.reload()" id="logout-btn" class="w-full flex items-center justify-center gap-2 py-4 text-rose-600 bg-rose-50 rounded-2xl hover:bg-rose-100 transition-all font-bold group">
+                            <iconify-icon icon="lucide:log-out" class="text-xl group-hover:-translate-x-1 transition-transform"></iconify-icon>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <main class="flex-1 flex flex-col h-screen overflow-hidden">
+                    <header class="h-20 bg-white border-b border-slate-100 px-10 flex items-center justify-between shrink-0" style="view-transition-name: main-header">
+                        <div class="flex flex-col">
+                            <h1 class="text-lg font-bold text-slate-900 tracking-tight">Welcome, Aubrey Sabina!</h1>
+                            <p class="text-xs text-slate-400">Managing Manhattan East Hub Hub with real-time accuracy</p>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center bg-[#F9F9FB] rounded-full px-4 py-2 border border-slate-100 w-80">
+                                <iconify-icon icon="lucide:search" class="text-slate-400 mr-2"></iconify-icon>
+                                <input type="text" placeholder="Search store records..." class="bg-transparent outline-none text-sm w-full placeholder:text-slate-400">
+                            </div>
+
+                            <div class="flex items-center gap-2 border-l border-slate-100 pl-4">
+                                <button id="notifications-btn" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors relative">
+                                    <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                                    <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                                </button>
+                                <div class="ml-2 w-10 h-10 rounded-full bg-slate-100 overflow-hidden ring-2 ring-white cursor-pointer">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aubrey" alt="Avatar">
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div id="main-dashboard-body" class="flex-1 overflow-y-auto p-10 scrollbar-hide" style="view-transition-name: main-content">
+                        ${renderOverviewContent()}
+                    </div>
+                </main>
+            `;
+        }
+    </script>
+</body>
+</html>
+~~~
+
+Generate the HTML for "Order Receipt".
+
+- Preserve ALL persistent elements from source EXACTLY
+- Only modify the dynamic content area (main-content)
+- If source has NO persistent elements, focus on main-content transition only
+
+Here is a reference implementation:
+
+~~~html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Pro | Order Receipt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="view-transition" content="same-origin">
+    <!-- Prefetch for smooth navigation -->
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/b75e639b-910a-46c2-b13c-546b859acd56" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/4c808027-013b-400d-881a-2e4349ec0d52" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/4b47d1aa-640a-4260-8d59-283767b6b338" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/299796f0-7d8d-4722-8307-b531518cb3d0" as="document">
+    <link rel="prefetch" href="https://p.superdesign.dev/draft/53396a66-ede8-4145-b4ea-1665c2d1d9f2" as="document">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1a1a1a;
+            margin: 0;
+        }
+        html {
+            background-color: #F9F9FB;
+        }
+        @view-transition { navigation: auto; }
+        ::view-transition { background-color: #F9F9FB; }
+
+        ::view-transition-old(main-sidebar),
+        ::view-transition-new(main-sidebar) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(main-header),
+        ::view-transition-new(main-header) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(main-content) {
+            animation: 0.25s ease-out both fade-out;
+        }
+        ::view-transition-new(main-content) {
+            animation: 0.25s ease-in 0.1s both fade-in;
+        }
+
+        @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+        @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+        .sidebar-active {
+            background-color: #4c0519;
+            color: white !important;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 2px 8px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        .receipt-paper {
+            background: white;
+            position: relative;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+
+        .receipt-paper::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: radial-gradient(circle, transparent, transparent 50%, white 50%, white);
+            background-size: 20px 20px;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root-container" class="min-h-screen bg-[#F9F9FB] flex overflow-hidden">
+
+        <!-- Persistent Sidebar (Identical to Source) -->
+        <aside class="w-[280px] bg-white border-r border-slate-100 flex flex-col h-screen shrink-0 relative z-30" style="view-transition-name: main-sidebar">
+            <div class="p-8 flex-1">
+                <div class="flex items-center gap-3 mb-10">
+                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/c5fd2355-4020-4f4d-91fe-4462ed78a0b2/1768760219299-c6f3eb4d/logo-icon.png"
+                         class="h-10" alt="Inventory Pro Icon">
+                    <span class="text-xl font-bold tracking-tight text-[#4c0519]">Inventory Pro</span>
+                </div>
+
+                <div class="mb-8 relative group">
+                    <button id="store-switcher-btn" class="w-full flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-2xl hover:border-[#4c0519]/20 transition-all text-left">
+                        <div class="w-10 h-10 bg-[#4c0519] text-white rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-rose-900/10">
+                            <iconify-icon icon="lucide:store" class="text-xl"></iconify-icon>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Store</p>
+                            <p class="text-sm font-bold text-slate-900 truncate">Manhattan East Hub</p>
+                        </div>
+                        <iconify-icon icon="lucide:chevrons-up-down" class="text-slate-400 text-sm"></iconify-icon>
+                    </button>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-4">Management Menu</p>
+                        <nav class="space-y-1">
+                            <a href="https://p.superdesign.dev/draft/b75e639b-910a-46c2-b13c-546b859acd56" id="nav-overview-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                <iconify-icon icon="lucide:layout-grid" class="text-xl"></iconify-icon>
+                                <span>Overview</span>
+                            </a>
+                            <a href="https://p.superdesign.dev/draft/53396a66-ede8-4145-b4ea-1665c2d1d9f2" id="nav-sales-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold sidebar-active">
+                                <iconify-icon icon="lucide:shopping-bag" class="text-xl"></iconify-icon>
+                                <span>Sales (POS)</span>
+                            </a>
+                            <a href="#transfers" id="nav-transfers-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                <iconify-icon icon="lucide:truck" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                <span>Transfers</span>
+                            </a>
+                            <a href="#analytics" id="nav-analytics-link" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 group">
+                                <iconify-icon icon="lucide:bar-chart-3" class="text-xl group-hover:scale-110 transition-transform"></iconify-icon>
+                                <span>Analytics</span>
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <a href="#logout" id="logout-btn" class="w-full flex items-center justify-center gap-2 py-4 text-rose-600 bg-rose-50 rounded-2xl hover:bg-rose-100 transition-all font-bold group">
+                    <iconify-icon icon="lucide:log-out" class="text-xl group-hover:-translate-x-1 transition-transform"></iconify-icon>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-screen overflow-hidden">
+            <!-- Persistent Header (Identical to Source) -->
+            <header class="h-20 bg-white border-b border-slate-100 px-10 flex items-center justify-between shrink-0" style="view-transition-name: main-header">
+                <div class="flex flex-col">
+                    <h1 class="text-lg font-bold text-slate-900 tracking-tight">Transaction Completed</h1>
+                    <p class="text-xs text-slate-400">Receipt generated for Order #ORD-2024-8842</p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center bg-[#F9F9FB] rounded-full px-4 py-2 border border-slate-100 w-80">
+                        <iconify-icon icon="lucide:search" class="text-slate-400 mr-2"></iconify-icon>
+                        <input type="text" placeholder="Search orders..." class="bg-transparent outline-none text-sm w-full placeholder:text-slate-400">
+                    </div>
+
+                    <div class="flex items-center gap-2 border-l border-slate-100 pl-4">
+                        <button id="notifications-btn" class="w-10 h-10 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-colors relative">
+                            <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+                            <span class="absolute top-2.5 right-2.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                        </button>
+                        <div class="ml-2 w-10 h-10 rounded-full bg-slate-100 overflow-hidden ring-2 ring-white cursor-pointer">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aubrey" alt="Aubrey Avatar">
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <div id="main-dashboard-body" class="flex-1 overflow-y-auto p-10 scrollbar-hide flex flex-col items-center" style="view-transition-name: main-content">
+
+                <div class="w-full max-w-4xl grid grid-cols-12 gap-10 items-start">
+
+                    <!-- Receipt Preview Section -->
+                    <div class="col-span-12 lg:col-span-7 flex flex-col items-center">
+                        <div class="receipt-paper w-full p-10 rounded-t-lg border-x border-t border-slate-100 mb-4">
+                            <div class="flex justify-between items-start mb-12">
+                                <div class="space-y-1">
+                                    <img src="https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/uploads/c5fd2355-4020-4f4d-91fe-4462ed78a0b2/1768760218830-ded09594/logo-horizontal-colored.png"
+                                         alt="Logo" class="h-8">
+                                    <p class="text-[10px] text-slate-400 font-medium">Manhattan East Hub • 142nd Ave, NY</p>
+                                </div>
+                                <div class="text-right">
+                                    <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400">Receipt</h4>
+                                    <p class="text-sm font-bold text-slate-900">#ORD-2024-8842</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-8 mb-10 pb-8 border-b border-dashed border-slate-200">
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Date & Time</p>
+                                    <p class="text-xs font-semibold">May 24, 2024 • 03:22 PM</p>
+                                </div>
+                                <div class="space-y-1 text-right">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Cashier</p>
+                                    <p class="text-xs font-semibold">Aubrey Sabina</p>
+                                </div>
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Customer</p>
+                                    <p class="text-xs font-semibold">James Sterling (Platinum)</p>
+                                </div>
+                                <div class="space-y-1 text-right">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Payment Method</p>
+                                    <p class="text-xs font-semibold">Visa Card (**** 4242)</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6 mb-10">
+                                <div class="grid grid-cols-12 text-[10px] font-bold text-slate-400 uppercase mb-2">
+                                    <div class="col-span-6">Description</div>
+                                    <div class="col-span-2 text-center">Qty</div>
+                                    <div class="col-span-4 text-right">Price</div>
+                                </div>
+
+                                <div class="grid grid-cols-12 text-xs font-semibold text-slate-700">
+                                    <div class="col-span-6">iPhone 15 Pro, 256GB - Blue Titanium</div>
+                                    <div class="col-span-2 text-center">1</div>
+                                    <div class="col-span-4 text-right">$1,099.00</div>
+                                </div>
+
+                                <div class="grid grid-cols-12 text-xs font-semibold text-slate-700">
+                                    <div class="col-span-6">Apple Watch Ultra 2, Ocean Band</div>
+                                    <div class="col-span-2 text-center">1</div>
+                                    <div class="col-span-4 text-right">$799.00</div>
+                                </div>
+
+                                <div class="grid grid-cols-12 text-xs font-semibold text-slate-700">
+                                    <div class="col-span-6">MagSafe Charger</div>
+                                    <div class="col-span-2 text-center">2</div>
+                                    <div class="col-span-4 text-right">$78.00</div>
+                                </div>
+                            </div>
+
+                            <div class="pt-8 border-t border-slate-100">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-slate-500 font-medium">Subtotal</span>
+                                    <span class="text-xs text-slate-900 font-semibold">$1,976.00</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-slate-500 font-medium">Tax (8.5%)</span>
+                                    <span class="text-xs text-slate-900 font-semibold">$167.96</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-4">
+                                    <span class="text-lg font-bold text-slate-900">Total Amount Paid</span>
+                                    <span class="text-2xl font-bold text-[#4c0519]">$2,143.96</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-12 pt-8 border-t border-dashed border-slate-200 text-center">
+                                <div class="flex justify-center mb-4">
+                                    <iconify-icon icon="mdi:barcode" class="text-6xl text-slate-800 opacity-80"></iconify-icon>
+                                </div>
+                                <p class="text-[10px] text-slate-400 font-medium">Thank you for shopping at Inventory Pro!<br>Return policy: 30 days with original receipt.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls Section -->
+                    <div class="col-span-12 lg:col-span-5 space-y-6">
+                        <div class="bg-[#4c0519] p-8 rounded-[32px] text-white shadow-xl shadow-rose-950/20">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center">
+                                    <iconify-icon icon="lucide:check-circle-2" class="text-3xl text-white"></iconify-icon>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold">Payment Successful</h3>
+                                    <p class="text-rose-200/80 text-sm">Transaction completed instantly.</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <button id="cta-print-receipt" class="w-full flex items-center justify-center gap-3 py-4 bg-white text-[#4c0519] rounded-2xl font-bold hover:bg-rose-50 transition-all active:scale-[0.98]">
+                                    <iconify-icon icon="lucide:printer" class="text-xl"></iconify-icon>
+                                    Print Receipt
+                                </button>
+                                <button id="cta-email-receipt" class="w-full flex items-center justify-center gap-3 py-4 bg-rose-800/50 text-white rounded-2xl font-bold hover:bg-rose-800 transition-all border border-rose-700/50">
+                                    <iconify-icon icon="lucide:mail" class="text-xl"></iconify-icon>
+                                    Email to Customer
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 rounded-[32px] card-shadow border border-slate-50">
+                            <h4 class="text-sm font-bold text-slate-900 mb-6 uppercase tracking-widest">Additional Options</h4>
+                            <div class="space-y-4">
+                                <a href="#download-pdf" id="cta-download-pdf" class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-slate-300 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <iconify-icon icon="lucide:file-text" class="text-xl text-slate-400 group-hover:text-[#4c0519]"></iconify-icon>
+                                        <span class="text-sm font-semibold text-slate-700">Download PDF Version</span>
+                                    </div>
+                                    <iconify-icon icon="lucide:chevron-right" class="text-slate-400"></iconify-icon>
+                                </a>
+                                <a href="#sms-receipt" id="cta-sms-receipt" class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-slate-300 transition-all group">
+                                    <div class="flex items-center gap-3">
+                                        <iconify-icon icon="lucide:message-square" class="text-xl text-slate-400 group-hover:text-[#4c0519]"></iconify-icon>
+                                        <span class="text-sm font-semibold text-slate-700">Send via SMS</span>
+                                    </div>
+                                    <iconify-icon icon="lucide:chevron-right" class="text-slate-400"></iconify-icon>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-4 pt-4">
+                            <a href="https://p.superdesign.dev/draft/4c808027-013b-400d-881a-2e4349ec0d52" id="cta-new-sale" class="w-full py-5 bg-slate-900 text-white text-center rounded-2xl font-bold shadow-lg hover:bg-slate-800 transition-all">
+                                Start New Transaction
+                            </a>
+                            <a href="https://p.superdesign.dev/draft/53396a66-ede8-4145-b4ea-1665c2d1d9f2" id="cta-back-dashboard" class="text-center text-sm font-bold text-slate-400 hover:text-slate-900 transition-colors">
+                                Back to POS Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+~~~
+
+
+{
+  "summary": "A minimalist historical-themed mobile interface that mimics the look of high-quality parchment and antique stationery. It features large, editorial serif headings, thin-lined UI components, and a specific 'paper sheet' layout that slides over a warm beige background.",
+  "style": {
+    "description": "The style essence is 'Modern Archive'—warm, tactile, and legible. It avoids gradients and shadows in favor of 1px borders and flat color blocks. Typography uses 'Crimson Pro' (Serif) for character and 'Manrope' (Sans) for functional data. The color palette is strictly limited to cream, beige, and bronze-gold.",
+    "prompt": "Create a design with a warm, historical-minimalist aesthetic. Use a primary background of #EDE7D8. Overlay this with a 'paper sheet' container in #FBF8F1 featuring a 40px top-border radius. Typography: Headings in 'Crimson Pro' or 'Playfair Display' (Bold, 60px, #3D352E); Body and UI labels in 'Manrope' (400-700 weight, #3D352E). Accent color: #A5812F (used for borders, active states, and icons). Buttons must be transparent with a 1px solid border (#A5812F) and 4px corner radius. Micro-interactions: Use 0.2s cubic-bezier ease-out for hover and active scale effects. Icons should be thin-line style (Lucide/Linear style) in #A5812F or #8C8276."
+  },
+  "layout_and_structure": {
+    "description": "A vertical mobile layout (393x852) structured into a header area, a sliding paper main content area, and a fixed bottom navigation bar.",
+    "prompts": [
+      {
+        "part": "Header Area",
+        "prompt": "Top padding of 48px, horizontal padding of 24px. Top-aligned metadata row using 11px uppercase tracking-widest text (#8C8276). A settings icon (24px) aligned to the right. A massive 60px Serif H1 title followed by a 16px medium-weight subtitle in #8C8276. The header sits directly on the #EDE7D8 background."
+      },
+      {
+        "part": "Main Paper Content",
+        "prompt": "A container with background #FBF8F1 and top-rounded corners (40px). Vertical padding starts at 40px. This area houses all primary functional content like lists and interaction bubbles. The shadow should be subtle: 0px -4px 20px rgba(0,0,0,0.03)."
+      },
+      {
+        "part": "Shop Inventory List",
+        "prompt": "Vertical list of items separated by 1px solid lines (#E5DFD0). Each row has 20px top/bottom padding. Layout: Left side contains a 40px square rounded icon box (#F4F0E6) and text block (14px Bold Uppercase title, 12px muted subtitle). Right side contains the minimalist price button."
+      },
+      {
+        "part": "Bottom Navigation Bar",
+        "prompt": "Fixed bar with background #FBF8F1, height approx 80px. 1px top border (#E5DFD0). Five items distributed evenly. Active state: color #A5812F with a 2px horizontal indicator bar positioned 16px above the icon. Text labels: 11px uppercase, 0.05em letter spacing, centered under 24px icons."
+      },
+      {
+        "part": "Floating Action Button",
+        "prompt": "A 56x56 circular button in #A5812F. Centered white icon (24px). Positioned 24px from the right and 96px from the bottom. Includes a standard elevation shadow."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Minimalist Price Button",
+      "description": "A transparent, bordered button for transactional actions.",
+      "prompt": "Border: 1px solid #A5812F. Padding: 4px 10px. Radius: 4px. Text: 15px Bold #A5812F. Includes a small 14px icon trailing the text with a 4px gap. Background is transparent, changing to rgba(165, 129, 47, 0.05) on hover."
+    },
+    {
+      "component": "Character Quote Bubble",
+      "description": "An asymmetrical speech bubble for mascot hints or quotes.",
+      "prompt": "Background: #F4F0E6. Padding: 12px 16px. Border Radius: 20px 20px 20px 0px (bottom-left corner is sharp). Text: 14px Italic #3D352E with leading-relaxed. Paired with a 48px circular avatar to the left."
+    }
+  ],
+  "special_notes": "MUST NOT use gradients, glossy textures, or vibrant yellows. MUST keep all border widths to exactly 1px for a delicate, 'ink-on-paper' feel. MUST use #F4F0E6 for secondary container backgrounds to maintain low-contrast warmth. The active tab must have a top-aligned bar indicator, not a background highlight."
+}
+
+
+:root { --bg:#f6f7fb; --card:#fff; --fg:#14142b; --muted:#6b7086; --line:#e8eaf2; --primary:#4f46e5; --primary2:#7c3aed; --ok:#059669; --warn:#d97706; --bad:#dc2626; --soft:#f1f2f9; --shadow:0 1px 2px rgb(20 20 43 / .04),0 8px 24px -12px rgb(20 20 43 / .12); }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b0b14; --card:#14141f; --fg:#f4f4fb; --muted:#9a9db5; --line:#25263a; --primary:#6366f1; --primary2:#8b5cf6; --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --soft:#1b1c2b; --shadow:0 1px 2px rgb(0 0 0 / .3),0 8px 24px -12px rgb(0 0 0 / .5); } }
+* { box-sizing:border-box; } html { scroll-behavior:smooth; scroll-padding-top:90px; }
+body { margin:0; display:grid; grid-template-columns:248px 1fr; min-height:100vh; background:radial-gradient(900px 380px at 70% -120px,rgb(99 102 241 / .14),transparent),var(--bg); color:var(--fg); font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+.side { position:sticky; top:0; height:100vh; padding:22px 16px; border-right:1px solid var(--line); background:var(--card); display:flex; flex-direction:column; gap:26px; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; letter-spacing:-.02em; color:var(--fg); text-decoration:none; padding:0 6px; }
+.mark { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; color:#fff; background:linear-gradient(135deg,var(--primary),var(--primary2)); box-shadow:0 6px 14px -4px rgb(99 102 241 / .6); }
+.side nav { display:grid; gap:4px; } .side nav a { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:10px; color:var(--muted); text-decoration:none; font-weight:550; transition:.15s; }
+.side nav a:hover, .side nav a.on { background:var(--soft); color:var(--fg); } .side nav a.on { box-shadow:inset 3px 0 0 var(--primary); }
+.side nav i { width:18px; text-align:center; font-style:normal; color:var(--primary); } .n-dash::before { content:"◧"; } .n-inv::before { content:"▤"; } .n-po::before { content:"⇢"; } .n-ai::before { content:"✦"; }
+.agentcard { margin-top:auto; padding:14px; border-radius:14px; background:linear-gradient(160deg,rgb(99 102 241 / .12),rgb(124 58 237 / .1)); border:1px solid var(--line); font-size:12px; display:grid; gap:4px; }
+.agentcard p { margin:0; color:var(--muted); } .agentcard a { color:var(--primary); text-decoration:none; font-family:ui-monospace,Menlo,monospace; font-size:11px; overflow-wrap:anywhere; } .agentcard a:hover { text-decoration:underline; }
+main { padding:30px 36px 72px; max-width:1280px; width:100%; display:grid; gap:20px; align-content:start; }
+h1 { margin:0; font-size:26px; letter-spacing:-.03em; } h2 { margin:0 0 14px; font-size:15px; letter-spacing:-.01em; } .muted { color:var(--muted); } p { margin:4px 0; } .pad { padding:14px 4px; }
+.top, .row { display:flex; gap:10px; align-items:center; } .top { justify-content:space-between; flex-wrap:wrap; gap:14px; } .between { justify-content:space-between; } .wrap { flex-wrap:wrap; } .end { justify-content:flex-end; margin-top:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:var(--shadow); }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; } .kpi { display:grid; gap:2px; position:relative; padding-top:18px; }
+.kpi strong { font-size:26px; letter-spacing:-.03em; } .kpi.warn strong { color:var(--warn); } .kpi.bad strong { color:var(--bad); }
+.ico { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; margin-bottom:10px; background:rgb(99 102 241 / .12); color:var(--primary); font-size:16px; }
+.kpi.warn .ico { background:rgb(217 119 6 / .14); color:var(--warn); } .kpi.bad .ico { background:rgb(220 38 38 / .12); color:var(--bad); }
+.i-box::before { content:"▣"; } .i-stack::before { content:"☰"; } .i-coin::before { content:"$"; font-weight:700; } .i-alert::before { content:"!"; font-weight:800; } .i-x::before { content:"✕"; } .i-truck::before { content:"⇢"; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; } .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+button, input, select { font:inherit; color:inherit; } button { cursor:pointer; border-radius:10px; border:1px solid var(--line); padding:8px 14px; background:var(--card); font-weight:550; transition:.15s; }
+button.primary { background:linear-gradient(135deg,var(--primary),var(--primary2)); border-color:transparent; color:#fff; box-shadow:0 6px 14px -6px rgb(99 102 241 / .7); } button.primary:hover { filter:brightness(1.07); }
+button.ghost:hover { background:var(--soft); } button.sm { padding:4px 10px; font-size:12px; border-radius:8px; } button.danger:hover { color:var(--bad); border-color:var(--bad); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+input, select { padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); } input[type=search] { min-width:240px; }
+.scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; } th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:650; padding:10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th[data-sort] { cursor:pointer; user-select:none; } th[data-sort]:hover { color:var(--fg); } th[aria-sort=ascending]::after { content:" ▲"; font-size:9px; } th[aria-sort=descending]::after { content:" ▼"; font-size:9px; }
+td { padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:middle; } tbody tr { transition:background .12s; } tbody tr:hover { background:var(--soft); } tr:last-child td { border:0; }
+.num { text-align:right; font-variant-numeric:tabular-nums; } td.actions { white-space:nowrap; text-align:right; } td.actions button { margin-left:4px; } .lvl { min-width:190px; } .lvl .muted { font-size:12px; }
+.meter { height:6px; background:var(--soft); border-radius:99px; overflow:hidden; margin-bottom:5px; } .meter i { display:block; height:100%; border-radius:99px; background:var(--ok); } .meter i.low { background:var(--warn); } .meter i.out { background:var(--bad); }
+code { font:12px ui-monospace,Menlo,monospace; background:var(--soft); padding:2px 6px; border-radius:6px; }
+.badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:650; white-space:nowrap; background:rgb(5 150 105 / .12); color:var(--ok); } .badge.low { background:rgb(217 119 6 / .14); color:var(--warn); } .badge.out { background:rgb(220 38 38 / .12); color:var(--bad); }
+.health { display:flex; align-items:center; gap:22px; flex-wrap:wrap; } .donut { width:140px; height:140px; transform:rotate(-90deg); } .donut text { transform:rotate(90deg); transform-origin:70px 70px; fill:var(--fg); }
+.donut .track { fill:none; stroke:var(--soft); stroke-width:16; } .donut .seg { fill:none; stroke-width:16; stroke-linecap:butt; } .g-in { stroke:var(--ok); background:var(--ok); } .g-low { stroke:var(--warn); background:var(--warn); } .g-out { stroke:var(--bad); background:var(--bad); }
+.d-num { font-size:26px; font-weight:700; text-anchor:middle; } .d-sub { font-size:11px; fill:var(--muted) !important; } .key { list-style:none; margin:0; padding:0; display:grid; gap:8px; } .key li { display:flex; align-items:center; gap:8px; } .key i { width:10px; height:10px; border-radius:3px; } .key b { margin-left:auto; padding-left:14px; }
+.bars { display:grid; gap:12px; } .bar-row { display:grid; grid-template-columns:84px 1fr 86px; gap:10px; align-items:center; } .bar-row b { text-align:right; font-weight:650; font-size:13px; }
+.bar { height:10px; background:var(--soft); border-radius:99px; overflow:hidden; } .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--primary),var(--primary2)); border-radius:99px; }
+.flow { display:flex; align-items:flex-end; gap:8px; height:170px; } .col { flex:1; height:100%; display:flex; align-items:flex-end; gap:3px; position:relative; padding-bottom:20px; }
+.col i { flex:1; border-radius:5px 5px 0 0; min-height:2px; } .col small { position:absolute; bottom:0; left:0; right:0; text-align:center; color:var(--muted); font-size:10px; }
+i.in { background:linear-gradient(180deg,var(--primary2),var(--primary)); } i.out { background:#c4c7d8; } .legend { float:right; font-weight:400; color:var(--muted); font-size:12px; } .legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin:0 4px 0 12px; }
+.insight { background:linear-gradient(160deg,rgb(99 102 241 / .1),rgb(124 58 237 / .06)),var(--card); display:flex; flex-direction:column; } .insight .list { flex:1; margin-bottom:14px; } .insight .list li { align-items:flex-start; }
+button.light { background:var(--card); border-color:var(--line); width:100%; } button.light:hover { border-color:var(--primary); color:var(--primary); }
+.list { list-style:none; margin:0; padding:0; display:grid; gap:12px; } .list li { display:flex; justify-content:space-between; align-items:center; gap:10px; } .list.plain li { display:block; } .pos { color:var(--ok); } .neg { color:var(--bad); }
+.error { color:var(--bad); min-height:20px; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,24px); opacity:0; pointer-events:none; background:var(--fg); color:var(--bg); padding:10px 18px; border-radius:12px; font-weight:550; box-shadow:0 12px 30px -10px rgb(0 0 0 / .5); transition:.25s; z-index:50; max-width:90vw; } .toast.show { opacity:1; transform:translate(-50%,0); }
+dialog { border:1px solid var(--line); border-radius:18px; padding:24px; width:min(580px,92vw); background:var(--card); color:var(--fg); box-shadow:0 30px 80px -20px rgb(0 0 0 / .5); } dialog::backdrop { background:rgb(10 10 25 / .5); backdrop-filter:blur(3px); } dialog h2 { font-size:18px; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .fields label { display:grid; gap:5px; font-weight:550; font-size:13px; } .fields .wide { grid-column:1/-1; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; } .chip { border-radius:99px; padding:6px 14px; font-size:13px; background:var(--soft); } .chip:hover { border-color:var(--primary); color:var(--primary); }
+@media (max-width:900px) { body { grid-template-columns:1fr; } .side { position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; padding:14px 16px; gap:12px; } .agentcard { display:none; } main { padding:20px 16px 60px; } }
+
+/* Assistant: the runtime reads these variables for its chat, settings and agent panels. */
+ .assistant-note { color:var(--muted); font-size:13px; }
+#agent-app { --ns-font:system-ui,sans-serif; --ns-bg:var(--card); --ns-fg:var(--fg); --ns-primary:#4f46e5; --ns-accent:#4f46e5; --ns-border:var(--line); --ns-panelbg:var(--card); --ns-msgbg:var(--soft); --ns-muted:var(--muted); }
+.assistant-panels { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:12px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height:clamp(380px,calc(100vh - 470px),760px); } #agent-app .ns-chat { background:var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width:auto; } #agent-app .ns-header { flex-wrap:wrap; }
+#agent-app .ns-settings-body label { margin:4px 0; font-weight:400; } #agent-app .ns-w-label { font-family:inherit; } #agent-app .ns-widget label { margin:0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight:400; } #agent-app .ns-w-toggle { font-size:13px; }
+#agent-app button { margin:0; } #agent-app .ns-w-choice { color:var(--ns-fg); } #agent-app .ns-msg { overflow-wrap:break-word; }
+#agent-app .ns-consent { background:#fffbeb; color:#18181b; } #agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display:none; }
+#agent-app .ns-consent-actions { flex-wrap:wrap; } #agent-app .ns-consent-actions button { white-space:nowrap; }
+.assistant-review { max-width:640px; width:85%; max-height:85vh; overflow:auto; border:1px solid #888; border-radius:12px; padding:24px; font:16px system-ui,sans-serif; }
+.assistant-review dl { display:grid; grid-template-columns:fit-content(40%) 1fr; gap:4px 16px; margin:12px 0; } .assistant-review dt { font-weight:600; } .assistant-review dd { margin:0; overflow-wrap:anywhere; }
+.assistant-review details { margin:12px 0; } .assistant-review pre { white-space:pre-wrap; overflow-wrap:anywhere; } .assistant-review .assistant-decline { background:transparent; color:inherit; border:1px solid currentColor; }
+body > dialog button { margin-right:8px; }
+@media (max-width:760px) {  .assistant-review dl { grid-template-columns:1fr; gap:0; } .assistant-review dd { margin-bottom:8px; } .fields { grid-template-columns:1fr; } }
+
+/* Assistant drawer, floating button and the ✦ entry points on every part of the page */
+.drawer { position:fixed; top:0; right:0; bottom:0; width:min(480px,100vw); z-index:40; padding:18px 18px 28px; overflow-y:auto; background:var(--card); border-left:1px solid var(--line); box-shadow:-24px 0 60px -30px rgb(0 0 0 / .45); transform:translateX(104%); transition:transform .28s cubic-bezier(.2,.8,.2,1); visibility:hidden; }
+body.assistant-open .drawer { transform:none; visibility:visible; } .drawer-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; } .drawer-head h2 { margin:0; font-size:17px; }
+.scrim { position:fixed; inset:0; z-index:39; background:rgb(10 10 25 / .35); opacity:0; pointer-events:none; transition:opacity .25s; } body.assistant-open .scrim { opacity:1; pointer-events:auto; }
+.fab { position:fixed; right:22px; bottom:22px; z-index:30; display:flex; align-items:center; gap:10px; padding:12px 18px; border:0; border-radius:99px; color:#fff; font-weight:650; background:linear-gradient(135deg,var(--primary),var(--primary2)); box-shadow:0 14px 30px -10px rgb(99 102 241 / .75); } .fab:hover { filter:brightness(1.08); transform:translateY(-1px); } body.assistant-open .fab { display:none; }
+kbd { font:11px ui-monospace,Menlo,monospace; padding:1px 6px; border-radius:6px; border:1px solid currentColor; opacity:.65; } .fab kbd { border-color:rgb(255 255 255 / .6); } .side nav kbd { margin-left:auto; }
+.spark { float:right; width:28px; height:28px; padding:0; display:grid; place-items:center; border-radius:99px; color:var(--primary); background:var(--soft); border-color:transparent; font-size:13px; } .spark:hover { background:var(--primary); color:#fff; }
+.kpi .spark { position:absolute; top:14px; right:14px; } .kpi small { font-size:12px; } .card h2 { overflow:hidden; }
+.smart { display:flex; gap:8px; margin:0 0 14px; } .smart input { flex:1; min-width:0; background:linear-gradient(90deg,rgb(99 102 241 / .07),transparent),var(--card); } .smart button { white-space:nowrap; }
+.drawer .chips { margin:10px 0; } .drawer .assistant-note { margin:6px 0; } .drawer #assistant-status { margin:6px 0 10px; }
+@media (max-width:900px) { .fab kbd, .side nav kbd { display:none; } }
+
+/* Multi-page additions */
+.n-sup::before { content:"⌂"; } .n-spark::before { content:"✦"; }
+a.btn { display:inline-block; text-decoration:none; color:inherit; border:1px solid var(--line); border-radius:10px; padding:8px 14px; background:var(--card); font-weight:550; transition:.15s; } a.btn:hover { background:var(--soft); }
+.quick { display:flex; flex-wrap:wrap; gap:10px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; } .stats { display:grid; grid-template-columns:1fr auto; gap:6px 14px; margin:0 0 14px; } .stats dt { color:var(--muted); } .stats dd { margin:0; font-weight:650; text-align:right; }
+.sup h2 { display:flex; align-items:center; gap:10px; }
+.tag { display:inline-block; padding:2px 9px; border-radius:99px; font-size:11px; font-weight:700; background:rgb(5 150 105 / .12); color:var(--ok); } .tag.write { background:rgb(217 119 6 / .14); color:var(--warn); } .tag.irreversible { background:rgb(220 38 38 / .12); color:var(--bad); }
+pre { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:14px; overflow:auto; font:12px/1.55 ui-monospace,Menlo,monospace; margin:10px 0; }
+.agent h3 { margin:0 0 4px; font-size:15px; } .agent .tools { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; } .agent p { color:var(--muted); }
+.pl { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); } .pl input { width:96px; } .fl { display:grid; gap:5px; font-weight:550; margin-bottom:10px; }
+.steps { list-style:none; padding:0; margin:12px 0; display:grid; gap:12px; counter-reset:s; } .steps li { counter-increment:s; padding-left:36px; position:relative; } .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:24px; height:24px; border-radius:99px; background:var(--soft); color:var(--primary); display:grid; place-items:center; font-weight:700; font-size:12px; }
+.prose p, .prose li { color:var(--muted); } .prose code { color:var(--fg); } .agentcard button { margin-top:6px; width:100%; }
+
+
+// Northwind Supply: a wholesale catalog with quantity price breaks and lead times. The page,
+// site-actions.js and bridge/bridge-actions.js all call the same methods, so the page, this
+// site's own assistant and other agent sites that ask for quotes get the same numbers.
+import "./shell.js";
+import { Drawer } from "./drawer.js";
+
+export class App {
+  static page = null;
+  // sku, name, category, units available, lead days, lead days for backordered units, [[min qty, unit price ¢], ...]
+  static CATALOG = [
+    ["EL-1001", "USB-C Dock 8-in-1", "Electronics", 120, 3, 12, [[1, 4800], [25, 4550], [100, 4300]]],
+    ["EL-1002", "Wireless Mouse", "Electronics", 400, 2, 10, [[1, 950], [50, 890], [200, 825]]],
+    ["EL-1003", "27in 4K Monitor", "Electronics", 8, 10, 21, [[1, 18500], [10, 17600]]],
+    ["EL-1004", "Webcam 1080p", "Electronics", 60, 4, 14, [[1, 2200], [40, 2000]]],
+    ["EL-1005", "Laptop Stand", "Electronics", 150, 3, 12, [[1, 1450], [50, 1325]]],
+  ].map(([sku, name, category, stock, leadDays, backorderDays, tiers]) => ({ sku, name, category, stock, leadDays, backorderDays, tiers }));
+
+  static q(selector) { return document.querySelector(selector) || document.createElement("div"); }
+  static no(reason, field) { return { ok: false, reason, field }; }
+  static usd(cents) { return `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+  static h(tag, props = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) { if (k === "class") { el.className = v; } else if (k.startsWith("on")) { el.addEventListener(k.slice(2), v); } else { el.setAttribute(k, v); } }
+    el.append(...kids);
+    return el;
+  }
+
+  find(sku) { const s = String(sku || "").trim().toLowerCase(); return App.CATALOG.find((i) => i.sku.toLowerCase() === s); }
+  unit(item, qty) { return [...item.tiers].reverse().find(([min]) => qty >= min)[1]; }
+  tiers(item) { return item.tiers.map(([min, cents]) => ({ minQuantity: min, unitPrice: App.usd(cents) })); }
+
+  getCatalog(d = {}) {
+    const q = String(d.query || "").toLowerCase();
+    const items = App.CATALOG.filter((i) => `${i.sku} ${i.name} ${i.category}`.toLowerCase().includes(q))
+      .map((i) => ({ sku: i.sku, name: i.name, category: i.category, unitsAvailable: i.stock, leadTimeDays: i.leadDays, priceTiers: this.tiers(i) }));
+    return { ok: true, supplier: "Northwind Supply", currency: "USD", items };
+  }
+
+  /** An indicative quote: price breaks by quantity, units ready to ship and backordered, and lead time. */
+  getQuote(d) {
+    const lines = [];
+    if (!Array.isArray(d.lines) || !d.lines.length || d.lines.length > 20) { return App.no("Give 1 to 20 lines, each with a sku and a quantity.", "lines"); }
+    for (const line of d.lines) {
+      const item = this.find(line.sku);
+      if (!item) { return App.no(`Northwind Supply does not carry "${line.sku}".`, "lines"); }
+      if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 100000) { return App.no(`Quantity for ${item.sku} must be a whole number of 1 or more.`, "lines"); }
+      const ready = Math.min(line.quantity, item.stock);
+      const back = line.quantity - ready;
+      const cents = this.unit(item, line.quantity);
+      lines.push({ sku: item.sku, name: item.name, quantity: line.quantity, unitPrice: App.usd(cents), lineTotal: App.usd(cents * line.quantity), cents: cents * line.quantity,
+        unitsReadyToShip: ready, unitsBackordered: back, leadTimeDays: back ? item.backorderDays : item.leadDays });
+    }
+    const total = lines.reduce((n, l) => n + l.cents, 0);
+    const valid = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    return { ok: true, supplier: "Northwind Supply", note: "Indicative quote. This site takes no orders.", validUntil: valid, total: App.usd(total),
+      deliveryDays: Math.max(...lines.map((l) => l.leadTimeDays)), lines: lines.map(({ cents, ...rest }) => rest) };
+  }
+
+  start() {
+    const { h } = App; const $ = App.q;
+    Drawer.init();
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) { document.dispatchEvent(new CustomEvent("assistant-ask", { detail: b.dataset.ask })); } });
+    $("#catalog-body").replaceChildren(...App.CATALOG.map((i) => h("tr", {}, h("td", {}, h("b", {}, i.name), h("br"), h("span", { class: "muted" }, `${i.sku} · ${i.category}`)),
+      h("td", { class: "num" }, String(i.stock)), h("td", { class: "num" }, `${i.leadDays} days`), h("td", {}, i.tiers.map(([m, c]) => `${m}+ ${App.usd(c)}`).join("  ·  ")),
+      h("td", { class: "actions" }, h("button", { type: "button", class: "ghost sm", "data-ask": `Quote 50 of ${i.sku} (${i.name}) and tell me the delivery time.` }, "✦ Quote")))));
+    this.startQuote();
+  }
+
+  /** Quote builder page: several lines, priced with the same getQuote the agents use. */
+  startQuote() {
+    const box = document.querySelector("#qlines");
+    if (!box) { return; }
+    const { h } = App;
+    const row = (sku, qty) => {
+      const sel = h("select", { "aria-label": "Item" }, ...App.CATALOG.map((i) => h("option", { value: i.sku }, `${i.sku} · ${i.name}`)));
+      sel.value = sku;
+      return h("div", { class: "qline" }, sel, h("input", { type: "number", min: "1", max: "100000", value: String(qty), "aria-label": "Quantity" }), h("button", { type: "button", class: "ghost sm", onclick: (e) => e.target.closest(".qline").remove() }, "Remove"));
+    };
+    const lines = () => [...box.querySelectorAll(".qline")].map((l) => ({ sku: l.querySelector("select").value, quantity: Number(l.querySelector("input").value) }));
+    box.append(row("EL-1002", 60), row("EL-1003", 12));
+    document.querySelector("#add-line").addEventListener("click", () => box.append(row("EL-1001", 10)));
+    document.querySelector("#quote-ai").addEventListener("click", () => document.dispatchEvent(new CustomEvent("assistant-ask", { detail: `Quote ${lines().map((l) => `${l.quantity} of ${l.sku}`).join(", ")}, with delivery time.`.slice(0, 140) })));
+    document.querySelector("#quote-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const r = this.getQuote({ lines: lines() });
+      const out = document.querySelector("#quote-out");
+      if (!r.ok) { out.replaceChildren(h("p", { class: "error" }, r.reason)); return; }
+      out.replaceChildren(h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Item", "Qty", "Unit price", "Line total", "Ready", "Backordered", "Lead time"].map((t) => h("th", {}, t)))),
+        h("tbody", {}, ...r.lines.map((l) => h("tr", {}, h("td", {}, `${l.name} (${l.sku})`), h("td", { class: "num" }, String(l.quantity)), h("td", { class: "num" }, l.unitPrice), h("td", { class: "num" }, l.lineTotal),
+          h("td", { class: "num" }, String(l.unitsReadyToShip)), h("td", { class: "num" }, String(l.unitsBackordered)), h("td", { class: "num" }, `${l.leadTimeDays} days`)))))),
+        h("p", {}, h("b", {}, `Total ${r.total}`), ` · delivery in ${r.deliveryDays} days · valid until ${r.validUntil}`), h("p", { class: "muted" }, r.note));
+    });
+  }
+}
+
+if (typeof document !== "undefined" && document.body?.dataset.page) {
+  App.page = new App();
+  App.page.start();
+}
+
+// Stock inventory page: data, rules and rendering. The page's buttons, site-actions.js and
+// site.js all call the same methods on App.page, so they follow one set of rules.
+import "./shell.js";
+import { Drawer } from "./drawer.js";
+
+export class App {
+  static page = null;
+  static KEY = "stock-inventory-v1";
+  // sku, name, category, on hand, reorder point, reorder qty, cost ¢, price ¢, location, supplier
+  static SEED = [
+    ["EL-1001", "USB-C Dock 8-in-1", "Electronics", 42, 15, 40, 4800, 8900, "A-01", "Northwind Supply"],
+    ["EL-1002", "Wireless Mouse", "Electronics", 12, 20, 60, 950, 2400, "A-02", "Northwind Supply"],
+    ["EL-1003", "27in 4K Monitor", "Electronics", 0, 6, 12, 18500, 32900, "A-03", "Northwind Supply"],
+    ["OF-2001", "A4 Paper Ream (500)", "Office", 240, 100, 300, 280, 650, "B-01", "Paperline Co"],
+    ["OF-2002", "Gel Pens (12 pack)", "Office", 18, 30, 120, 320, 799, "B-02", "Paperline Co"],
+    ["OF-2003", "Desk Organizer", "Office", 64, 20, 50, 650, 1499, "B-04", "Paperline Co"],
+    ["PK-3001", "Shipping Box M", "Packaging", 520, 200, 600, 55, 140, "C-01", "BoxWorks"],
+    ["PK-3002", "Bubble Wrap Roll", "Packaging", 9, 12, 30, 1250, 2600, "C-02", "BoxWorks"],
+    ["PK-3003", "Packing Tape (6 pack)", "Packaging", 75, 30, 80, 540, 1199, "C-03", "BoxWorks"],
+    ["TL-4001", "Cordless Drill 18V", "Tools", 14, 8, 20, 3900, 7900, "D-01", "Ironside Tools"],
+    ["TL-4002", "Socket Set (94 pc)", "Tools", 5, 6, 15, 2800, 5900, "D-02", "Ironside Tools"],
+    ["SF-5001", "Safety Gloves (pair)", "Safety", 150, 60, 200, 210, 590, "E-01", "Ironside Tools"],
+  ];
+
+  constructor() {
+    this.version = 0;
+    this.q = "";
+    this.filter = "all";
+    this.sort = "";
+    this.dir = 1;
+    this.started = false;
+    this.load() || this.reset(false);
+  }
+
+  static q(selector) { return document.querySelector(selector) || document.createElement("div"); } // a detached stand-in keeps pages without that part working
+  static no(reason, field) { return { ok: false, reason, field }; }
+  static usd(cents) { return `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+  static cents(dollars) { return Math.round(Number(dollars) * 100); }
+  static day(date) { return date.toISOString().slice(0, 10); }
+  static h(tag, props = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") { el.className = v; } else if (k.startsWith("on")) { el.addEventListener(k.slice(2), v); } else { el.setAttribute(k, v); }
+    }
+    el.append(...kids);
+    return el;
+  }
+
+  // ---- data -------------------------------------------------------------------------
+  load() {
+    try {
+      const raw = globalThis.localStorage?.getItem(App.KEY);
+      if (!raw) { return false; }
+      Object.assign(this, JSON.parse(raw));
+      return Array.isArray(this.items);
+    } catch (error) { return false; }
+  }
+
+  save() {
+    try {
+      globalThis.localStorage?.setItem(App.KEY, JSON.stringify({ items: this.items, moves: this.moves, orders: this.orders, seq: this.seq }));
+    } catch (error) { /* storage can be off; the page still works in memory */ }
+  }
+
+  /** Restore the demo data: items, 14 days of generated movements and one open order. */
+  reset(render = true) {
+    this.items = App.SEED.map(([sku, name, category, quantity, reorderPoint, reorderQty, costCents, priceCents, location, supplier]) =>
+      ({ sku, name, category, quantity, reorderPoint, reorderQty, costCents, priceCents, location, supplier }));
+    this.moves = [];
+    let rand = 7;
+    const next = () => { rand = (rand * 48271) % 2147483647; return rand / 2147483647; };
+    const now = Date.now();
+    for (const item of this.items) {
+      let balance = item.quantity;
+      for (let d = 0; d < 14; d += 1) {
+        const out = Math.ceil(next() * Math.max(2, item.reorderPoint / 4));
+        const back = next() > 0.8 && balance >= out ? out : 0;
+        const at = new Date(now - d * 86400000 - 3600000).toISOString();
+        if (next() > 0.35) { this.moves.push({ at, sku: item.sku, type: "issue", delta: -out, balance, reason: "Customer orders" }); balance += out; }
+        if (back) { this.moves.push({ at, sku: item.sku, type: "receive", delta: back, balance, reason: "Supplier delivery" }); balance -= back; }
+      }
+    }
+    this.moves.sort((a, b) => b.at.localeCompare(a.at));
+    this.seq = 1001;
+    this.orders = [{ id: "PO-1001", supplier: "BoxWorks", lines: [{ sku: "PK-3002", quantity: 30 }], totalCents: 37500, status: "Ordered", at: new Date().toISOString() }];
+    if (render) { this.changed(); }
+  }
+
+  status(item) { return item.quantity === 0 ? "Out of stock" : item.quantity <= item.reorderPoint ? "Low stock" : "In stock"; }
+  find(sku) { const s = String(sku || "").trim().toLowerCase(); return this.items.find((i) => i.sku.toLowerCase() === s); }
+
+  view(item) {
+    return { sku: item.sku, name: item.name, category: item.category, quantity: item.quantity, reorderPoint: item.reorderPoint,
+      reorderQuantity: item.reorderQty, status: this.status(item), location: item.location, supplier: item.supplier,
+      unitCost: App.usd(item.costCents), price: App.usd(item.priceCents), stockValue: App.usd(item.quantity * item.costCents) };
+  }
+
+  summary() {
+    const low = this.items.filter((i) => i.quantity <= i.reorderPoint);
+    return { skus: this.items.length, units: this.items.reduce((n, i) => n + i.quantity, 0),
+      value: App.usd(this.items.reduce((n, i) => n + i.quantity * i.costCents, 0)),
+      lowStock: low.filter((i) => i.quantity > 0).length, outOfStock: low.filter((i) => i.quantity === 0).length,
+      openOrders: this.orders.filter((o) => o.status === "Ordered").length };
+  }
+
+  /** Plain-JSON copy of everything the assistant may read. */
+  getState() {
+    const now = new Date();
+    return { version: this.version,
+      today: { date: App.day(now), weekday: now.toLocaleDateString("en-US", { weekday: "long" }) },
+      note: "Demo inventory kept in this browser. Orders are simulated: nothing is sent to a supplier.",
+      summary: this.summary(), items: this.items.map((i) => this.view(i)),
+      suppliers: [...new Set(this.items.map((i) => i.supplier))],
+      supplierSites: this.supplierSites(), categories: [...new Set(this.items.map((i) => i.category))],
+      recentMovements: this.moves.slice(0, 12).map((m) => ({ at: m.at, sku: m.sku, type: m.type, change: m.delta, balance: m.balance, reason: m.reason })),
+      purchaseOrders: this.orders.map((o) => ({ id: o.id, supplier: o.supplier, lines: o.lines, total: App.usd(o.totalCents), status: o.status })) };
+  }
+
+  // ---- operations (each checks all input first and changes nothing when it refuses) ----
+  checkAdjust(d) {
+    const item = this.find(d.sku);
+    if (!item) { return App.no(`Unknown SKU "${d.sku}". Use a SKU from the inventory state.`, "sku"); }
+    const qty = Number(d.quantity);
+    if (!Number.isInteger(qty) || qty < (d.mode === "set" ? 0 : 1) || qty > 100000) { return App.no("Quantity must be a whole number (1 or more; 0 or more for a count).", "quantity"); }
+    const next = d.mode === "receive" ? item.quantity + qty : d.mode === "issue" ? item.quantity - qty : qty;
+    if (!["receive", "issue", "set"].includes(d.mode)) { return App.no("Mode must be receive, issue or set.", "mode"); }
+    if (next < 0) { return App.no(`Only ${item.quantity} on hand for ${item.sku}; cannot issue ${qty}.`, "quantity"); }
+    return { ok: true, item, next, delta: next - item.quantity };
+  }
+
+  adjustStock(d) {
+    const check = this.checkAdjust(d);
+    if (!check.ok) { return check; }
+    check.item.quantity = check.next;
+    const reason = String(d.reason || "").trim().slice(0, 120) || (d.mode === "set" ? "Stock count" : d.mode === "receive" ? "Goods received" : "Goods issued");
+    this.moves.unshift({ at: new Date().toISOString(), sku: check.item.sku, type: d.mode, delta: check.delta, balance: check.next, reason });
+    this.changed();
+    return { ok: true, item: this.view(check.item), change: check.delta, version: this.version };
+  }
+
+  checkNewItem(d) {
+    const sku = String(d.sku || "").trim().toUpperCase();
+    const name = String(d.name || "").trim();
+    if (!/^[A-Z0-9-]{2,20}$/.test(sku)) { return App.no("SKU needs 2 to 20 letters, digits or hyphens.", "sku"); }
+    if (this.find(sku)) { return App.no(`SKU ${sku} already exists.`, "sku"); }
+    if (!name) { return App.no("Name is required.", "name"); }
+    for (const f of ["quantity", "reorderPoint", "reorderQuantity"]) {
+      if (!Number.isInteger(Number(d[f])) || Number(d[f]) < 0 || Number(d[f]) > 1000000) { return App.no(`${f} must be a whole number of 0 or more.`, f); }
+    }
+    for (const f of ["unitCost", "price"]) {
+      if (!(Number(d[f]) >= 0) || Number(d[f]) > 1000000) { return App.no(`${f} must be an amount of 0 or more.`, f); }
+    }
+    const text = (v, fallback) => String(v || "").trim().slice(0, 60) || fallback;
+    return { ok: true, item: { sku, name: name.slice(0, 80), category: text(d.category, "General"), quantity: Number(d.quantity),
+      reorderPoint: Number(d.reorderPoint), reorderQty: Number(d.reorderQuantity), costCents: App.cents(d.unitCost), priceCents: App.cents(d.price),
+      location: text(d.location, "Unassigned"), supplier: text(d.supplier, "Unassigned") } };
+  }
+
+  addItem(d) {
+    const check = this.checkNewItem(d);
+    if (!check.ok) { return check; }
+    this.items.push(check.item);
+    this.moves.unshift({ at: new Date().toISOString(), sku: check.item.sku, type: "receive", delta: check.item.quantity, balance: check.item.quantity, reason: "New item" });
+    this.changed();
+    return { ok: true, item: this.view(check.item), version: this.version };
+  }
+
+  checkRemove(d) {
+    const item = this.find(d.sku);
+    if (!item) { return App.no(`Unknown SKU "${d.sku}".`, "sku"); }
+    if (d.expectedVersion !== this.version) { return App.no(`The inventory changed (version ${this.version}). Read it again and retry.`, "expectedVersion"); }
+    if (this.orders.some((o) => o.status === "Ordered" && o.lines.some((l) => l.sku === item.sku))) { return App.no(`${item.sku} is on an open purchase order. Receive that order first.`, "sku"); }
+    return { ok: true, item: this.view(item), value: App.usd(item.quantity * item.costCents) };
+  }
+
+  removeItem(d) {
+    const check = this.checkRemove(d);
+    if (!check.ok) { return check; }
+    this.items = this.items.filter((i) => i.sku !== check.item.sku);
+    this.changed();
+    return { ok: true, removed: check.item.sku, version: this.version };
+  }
+
+  checkOrder(d) {
+    if (d.expectedVersion !== this.version) { return App.no(`The inventory changed (version ${this.version}). Read it again and retry.`, "expectedVersion"); }
+    const lines = [];
+    for (const line of d.lines || []) {
+      const item = this.find(line.sku);
+      if (!item) { return App.no(`Unknown SKU "${line.sku}".`, "lines"); }
+      if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 100000) { return App.no(`Quantity for ${item.sku} must be a whole number of 1 or more.`, "lines"); }
+      if (lines.some((l) => l.sku === item.sku)) { return App.no(`${item.sku} appears twice.`, "lines"); }
+      lines.push({ sku: item.sku, name: item.name, supplier: item.supplier, quantity: line.quantity, cents: line.quantity * item.costCents });
+    }
+    if (!lines.length) { return App.no("Add at least one line.", "lines"); }
+    const suppliers = [...new Set(lines.map((l) => l.supplier))];
+    if (suppliers.length > 1) { return App.no(`One order goes to one supplier. These lines belong to: ${suppliers.join(", ")}. Place one order per supplier.`, "lines"); }
+    const total = lines.reduce((n, l) => n + l.cents, 0);
+    return { ok: true, supplier: suppliers[0], totalCents: total, total: App.usd(total),
+      lines: lines.map((l) => ({ sku: l.sku, name: l.name, quantity: l.quantity, lineTotal: App.usd(l.cents) })) };
+  }
+
+  createPurchaseOrder(d) {
+    const check = this.checkOrder(d);
+    if (!check.ok) { return check; }
+    this.seq += 1;
+    const order = { id: `PO-${this.seq}`, supplier: check.supplier, lines: check.lines.map((l) => ({ sku: l.sku, quantity: l.quantity })), totalCents: check.totalCents, status: "Ordered", at: new Date().toISOString() };
+    this.orders.unshift(order);
+    this.changed();
+    return { ok: true, order: { id: order.id, supplier: order.supplier, total: check.total, lines: check.lines }, note: "Simulated: nothing was sent to the supplier.", version: this.version };
+  }
+
+  checkUpdate(d) {
+    const item = this.find(d.sku);
+    if (!item) { return App.no(`Unknown SKU "${d.sku}".`, "sku"); }
+    const next = {};
+    for (const f of ["name", "category", "location", "supplier"]) { if (d[f] !== undefined) { const t = String(d[f]).trim(); if (!t) { return App.no(`${f} cannot be empty.`, f); } next[f] = t.slice(0, 80); } }
+    for (const f of ["reorderPoint", "reorderQuantity"]) { if (d[f] !== undefined) { if (!Number.isInteger(Number(d[f])) || Number(d[f]) < 0 || Number(d[f]) > 1000000) { return App.no(`${f} must be a whole number of 0 or more.`, f); } next[f === "reorderQuantity" ? "reorderQty" : f] = Number(d[f]); } }
+    for (const f of ["unitCost", "price"]) { if (d[f] !== undefined) { if (!(Number(d[f]) >= 0) || Number(d[f]) > 1000000) { return App.no(`${f} must be an amount of 0 or more.`, f); } next[f === "unitCost" ? "costCents" : "priceCents"] = App.cents(d[f]); } }
+    if (!Object.keys(next).length) { return App.no("Give at least one field to change.", "sku"); }
+    return { ok: true, item, next };
+  }
+
+  updateItem(d) {
+    const check = this.checkUpdate(d);
+    if (!check.ok) { return check; }
+    Object.assign(check.item, check.next);
+    this.changed();
+    return { ok: true, item: this.view(check.item), version: this.version };
+  }
+
+  checkReceive(d) {
+    const order = this.orders.find((o) => o.id === d.id && o.status === "Ordered");
+    if (!order) { return App.no(`No open purchase order "${d.id}".`, "id"); }
+    if (d.expectedVersion !== this.version) { return App.no(`The inventory changed (version ${this.version}). Read it again and retry.`, "expectedVersion"); }
+    return { ok: true, order, total: App.usd(order.totalCents),
+      lines: order.lines.map((l) => ({ sku: l.sku, name: this.find(l.sku)?.name || l.sku, quantity: l.quantity })) };
+  }
+
+  /** Mark an order received and add its stock. The page's Receive button passes the current version. */
+  receiveOrder(d) {
+    const check = this.checkReceive(d);
+    if (!check.ok) { return check; }
+    check.order.status = "Received";
+    for (const line of check.order.lines) {
+      const item = this.find(line.sku);
+      if (item) { item.quantity += line.quantity; this.moves.unshift({ at: new Date().toISOString(), sku: item.sku, type: "receive", delta: line.quantity, balance: item.quantity, reason: `Received ${check.order.id}` }); }
+    }
+    this.changed();
+    return { ok: true, received: check.order.id, version: this.version };
+  }
+
+  /** Days of cover per item from the last 14 days of issues, with a suggested order. */
+  analyze() {
+    const since = Date.now() - 14 * 86400000;
+    const rank = { Critical: 0, Watch: 1, Healthy: 2 };
+    const items = this.items.map((i) => {
+      const out = this.moves.filter((m) => m.sku === i.sku && m.type === "issue" && Date.parse(m.at) >= since).reduce((n, m) => n - m.delta, 0);
+      const perDay = out / 14;
+      const cover = perDay > 0 ? Math.round((i.quantity / perDay) * 10) / 10 : null;
+      const risk = i.quantity === 0 || (cover !== null && cover < 3) ? "Critical" : i.quantity <= i.reorderPoint || (cover !== null && cover < 7) ? "Watch" : "Healthy";
+      const need = risk === "Healthy" ? 0 : Math.max(i.reorderQty, Math.ceil(perDay * 21) - i.quantity);
+      return { sku: i.sku, name: i.name, supplier: i.supplier, quantity: i.quantity, unitsIssuedLast14Days: out, avgPerDay: Math.round(perDay * 10) / 10, daysOfCover: cover, risk, suggestedOrderQuantity: need };
+    }).sort((a, b) => rank[a.risk] - rank[b.risk] || (a.daysOfCover ?? 1e9) - (b.daysOfCover ?? 1e9));
+    return { basis: "Units issued in the last 14 days; suggested order covers about 21 days.", version: this.version, items };
+  }
+
+  history(d) {
+    const item = this.find(d.sku);
+    if (!item) { return App.no(`Unknown SKU "${d.sku}".`, "sku"); }
+    const limit = Math.min(Number(d.limit) || 20, 50);
+    return { ok: true, item: this.view(item), movements: this.moves.filter((m) => m.sku === item.sku).slice(0, limit).map((m) => ({ at: m.at, type: m.type, change: m.delta, balance: m.balance, reason: m.reason })) };
+  }
+
+  /** Show matching rows in the visible table, as if the visitor had typed in the filters. */
+  setView(d) {
+    const statuses = ["all", "In stock", "Low stock", "Out of stock"];
+    if (d.status !== undefined && !statuses.includes(d.status)) { return App.no(`Status must be one of: ${statuses.join(", ")}.`, "status"); }
+    this.q = String(d.query ?? this.q).toLowerCase().slice(0, 80);
+    this.filter = d.status ?? this.filter;
+    if (this.started) { document.querySelector("#search").value = this.q; document.querySelector("#status-filter").value = this.filter; this.render(); }
+    return { ok: true, shown: this.rows().length, of: this.items.length };
+  }
+
+  /** What other agent sites may read: stock status only, no costs, prices or suppliers. */
+  availability() {
+    return { items: this.items.map((i) => ({ sku: i.sku, name: i.name, category: i.category, unitsOnHand: i.quantity, status: this.status(i) })) };
+  }
+
+  /** Supplier sites this page links to, read from its links, so the assistant can point the visitor there. */
+  supplierSites() {
+    const link = typeof document !== "undefined" ? document.querySelector("#supplier-link") : null;
+    return link ? { "Northwind Supply": link.href } : {};
+  }
+
+  /** The inventory as CSV text, one row per item. */
+  csv() {
+    const cell = (v) => `"${String(v).replaceAll('"', '""')}"`;
+    const head = ["sku", "name", "category", "on_hand", "reorder_point", "reorder_quantity", "unit_cost", "price", "location", "supplier", "status"];
+    return [head.join(","), ...this.items.map((i) => [i.sku, i.name, i.category, i.quantity, i.reorderPoint, i.reorderQty, (i.costCents / 100).toFixed(2), (i.priceCents / 100).toFixed(2), i.location, i.supplier, this.status(i)].map(cell).join(","))].join("\n");
+  }
+
+  rows() {
+    const key = { name: (i) => i.name.toLowerCase(), quantity: (i) => i.quantity, status: (i) => ["Out of stock", "Low stock", "In stock"].indexOf(this.status(i)), value: (i) => i.quantity * i.costCents, supplier: (i) => i.supplier.toLowerCase() }[this.sort];
+    const rows = this.items.filter((i) => (this.filter === "all" || this.status(i) === this.filter) && `${i.sku} ${i.name} ${i.category} ${i.supplier}`.toLowerCase().includes(this.q));
+    return key ? rows.sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * this.dir) : rows;
+  }
+
+  changed() { this.version += 1; this.save(); if (this.started) { this.render(); } }
+
+  // ---- page --------------------------------------------------------------------------
+  static svg(tag, attrs = {}) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) { e.setAttribute(k, v); } return e; }
+  static ask(text) { document.dispatchEvent(new CustomEvent("assistant-ask", { detail: text })); }
+  toast(text) { const t = document.querySelector("#toast"); t.textContent = text; t.classList.add("show"); clearTimeout(this.timer); this.timer = setTimeout(() => t.classList.remove("show"), 3800); }
+
+  start() {
+    const $ = App.q;
+    this.started = true;
+    $("#search").addEventListener("input", (e) => { this.q = e.target.value.toLowerCase(); this.render(); });
+    $("#status-filter").addEventListener("change", (e) => { this.filter = e.target.value; this.render(); });
+    $("#add-btn").addEventListener("click", () => { $("#add-form").reset(); $("#add-error").textContent = ""; $("#add-dialog").showModal(); });
+    document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
+      this.dir = this.sort === th.dataset.sort ? -this.dir : 1; this.sort = th.dataset.sort; this.render();
+    }));
+    $("#export-btn").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([this.csv()], { type: "text/csv" }));
+      const a = App.h("a", { href: url, download: `inventory-${App.day(new Date())}.csv` });
+      document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url); this.toast("Inventory exported as CSV.");
+    });
+    $("#reset-btn").addEventListener("click", () => { this.reset(); this.toast("Demo data restored."); });
+    Drawer.init();
+    $("#smart-form").addEventListener("submit", (e) => { e.preventDefault(); const t = $("#smart-input").value.trim(); if (t) { App.ask(`Filter the inventory table: ${t}`); $("#smart-input").value = ""; } });
+    $("#add-ai").addEventListener("click", () => { $("#add-dialog").close(); App.ask("I want to add a new item. Ask me for any details you need, then add it."); });
+    $("#add-form").addEventListener("submit", (e) => { const r = this.addItem(Object.fromEntries(new FormData(e.target))); if (!r.ok) { e.preventDefault(); $("#add-error").textContent = r.reason; } else { this.toast(`${r.item.name} added.`); } });
+    $("#adjust-form").addEventListener("submit", (e) => { const r = this.adjustStock(Object.fromEntries(new FormData(e.target))); if (!r.ok) { e.preventDefault(); $("#adjust-error").textContent = r.reason; } else { this.toast(`${r.item.sku} is now ${r.item.quantity} on hand.`); } });
+    document.querySelectorAll("dialog [value=cancel]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) { App.ask(b.dataset.ask); } });
+    $("#order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lines = [...document.querySelectorAll("#po-lines input")].map((i) => ({ sku: i.dataset.sku, quantity: Number(i.value) })).filter((l) => l.quantity > 0);
+      const r = this.createPurchaseOrder({ lines, expectedVersion: this.version });
+      this.toast(r.ok ? `${r.order.id} placed (simulated) with ${r.order.supplier}, ${r.order.total}.` : r.reason);
+    });
+    $("#po-supplier").addEventListener("change", () => this.renderOrderForm());
+    document.querySelector("#partner-check")?.addEventListener("click", async () => {
+      const out = $("#partner-out"); out.textContent = "Checking…";
+      try {
+        const manifest = await (await fetch(new URL("agent-manifest.json", $("#supplier-link").href))).json();
+        const net = manifest.networks?.[0];
+        out.textContent = `Reachable. ${manifest.brand}: network "${net?.name}". ${net?.description}`;
+      } catch (error) { out.textContent = "Could not reach the partner site. Is it running, and does it allow this page's origin?"; }
+    });
+    this.render();
+    if (location.hash === "#add" && document.querySelector("#add-dialog")) { $("#add-btn").click(); }
+  }
+
+  render() {
+    const { h, svg } = App;
+    const $ = App.q;
+    const s = this.summary();
+    const net7 = this.moves.filter((m) => Date.parse(m.at) >= Date.now() - 7 * 86400000 && m.type !== "set").reduce((n, m) => n + m.delta, 0);
+    const cats = new Set(this.items.map((i) => i.category)).size;
+    const kpi = [
+      ["Total SKUs", s.skus, "box", "", `${cats} categories`, "Give me a quick overview of my catalog by category and supplier."],
+      ["Units on hand", s.units.toLocaleString("en-US"), "stack", "", `${net7 >= 0 ? "+" : ""}${net7} net this week`, "Where is most of my stock sitting, and is any of it excess?"],
+      ["Inventory value", s.value, "coin", "", "at cost", "Break down my inventory value by category and supplier."],
+      ["Low stock", s.lowStock, "alert", s.lowStock ? "warn" : "", "at or below reorder point", "Which items are low on stock, and how urgent is each?"],
+      ["Out of stock", s.outOfStock, "x", s.outOfStock ? "bad" : "", "need restocking", "Which items are out of stock, and what should I do about them?"],
+      ["Open orders", s.openOrders, "truck", "", "awaiting delivery", "Review my open purchase orders."],
+    ];
+    $("#kpis").replaceChildren(...kpi.map(([label, v, icon, tone, sub, ask]) => h("div", { class: `card kpi ${tone}` }, h("span", { class: `ico i-${icon}`, "aria-hidden": "true" }),
+      h("button", { type: "button", class: "spark", "data-ask": ask, "aria-label": `Ask the assistant about ${label.toLowerCase()}` }, "✦"), h("span", { class: "muted" }, label), h("strong", {}, String(v)), h("small", { class: "muted" }, sub))));
+    // stock health donut
+    const counts = { "In stock": 0, "Low stock": 0, "Out of stock": 0 };
+    this.items.forEach((i) => { counts[this.status(i)] += 1; });
+    const total = Math.max(1, this.items.length); const C = 2 * Math.PI * 52; let off = 0;
+    const donut = svg("svg", { viewBox: "0 0 140 140", class: "donut", role: "img", "aria-label": "Stock health" });
+    donut.append(svg("circle", { cx: 70, cy: 70, r: 52, class: "track" }));
+    for (const [k, cls] of [["In stock", "g-in"], ["Low stock", "g-low"], ["Out of stock", "g-out"]]) {
+      const len = (counts[k] / total) * C;
+      if (len) { donut.append(svg("circle", { cx: 70, cy: 70, r: 52, class: `seg ${cls}`, "stroke-dasharray": `${len} ${C - len}`, "stroke-dashoffset": String(-off) })); off += len; }
+    }
+    const mid = svg("text", { x: 70, y: 68, "text-anchor": "middle", class: "d-num" }); mid.textContent = String(this.items.length);
+    const sub = svg("text", { x: 70, y: 86, "text-anchor": "middle", class: "d-sub" }); sub.textContent = "items";
+    donut.append(mid, sub);
+    $("#health").replaceChildren(donut, h("ul", { class: "key" }, ...Object.entries(counts).map(([k, n], i) => h("li", {}, h("i", { class: ["g-in", "g-low", "g-out"][i] }), k, h("b", {}, String(n))))));
+    // value by category
+    const byCat = {}; this.items.forEach((i) => { byCat[i.category] = (byCat[i.category] || 0) + i.quantity * i.costCents; });
+    const max = Math.max(1, ...Object.values(byCat));
+    $("#cat-chart").replaceChildren(...Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, v]) => h("div", { class: "bar-row" }, h("span", {}, c), h("div", { class: "bar" }, h("i", { style: `width:${Math.round((v / max) * 100)}%` })), h("b", {}, App.usd(v)))));
+    // 14-day flow
+    const days = [...Array(14)].map((_, n) => App.day(new Date(Date.now() - (13 - n) * 86400000)));
+    const flow = days.map((day) => { const m = this.moves.filter((x) => x.at.slice(0, 10) === day && x.type !== "set"); return { day, in: m.filter((x) => x.delta > 0).reduce((n, x) => n + x.delta, 0), out: m.filter((x) => x.delta < 0).reduce((n, x) => n - x.delta, 0) }; });
+    const top = Math.max(1, ...flow.map((f) => Math.max(f.in, f.out)));
+    $("#flow-chart").replaceChildren(...flow.map((f) => h("div", { class: "col", title: `${f.day}: ${f.in} in, ${f.out} out` }, h("i", { class: "in", style: `height:${Math.round((f.in / top) * 100)}%` }), h("i", { class: "out", style: `height:${Math.round((f.out / top) * 100)}%` }), h("small", {}, f.day.slice(8)))));
+    // insights (computed locally, same numbers the assistant's analyze_stock reads)
+    const risky = this.analyze().items.filter((i) => i.risk !== "Healthy").slice(0, 4);
+    $("#insights").replaceChildren(...(risky.length ? risky.map((i) => h("li", {}, h("span", { class: `badge ${i.risk === "Critical" ? "out" : "low"}` }, i.risk), h("div", {}, h("b", {}, i.name), h("br"), h("span", { class: "muted" }, i.daysOfCover === null ? `${i.quantity} on hand, no recent sales` : `${i.daysOfCover} days of cover at ${i.avgPerDay}/day`)),
+      h("button", { type: "button", class: "ghost sm", onclick: () => { const r = this.createPurchaseOrder({ lines: [{ sku: i.sku, quantity: i.suggestedOrderQuantity }], expectedVersion: this.version }); this.toast(r.ok ? `${r.order.id} placed (simulated).` : r.reason); } }, `Order ${i.suggestedOrderQuantity}`))) : [h("li", {}, "Every item has healthy cover.")]));
+    // table
+    const rows = this.rows();
+    document.querySelectorAll("th[data-sort]").forEach((th) => th.setAttribute("aria-sort", th.dataset.sort === this.sort ? (this.dir > 0 ? "ascending" : "descending") : "none"));
+    const btn = (label, fn, cls = "ghost sm") => h("button", { type: "button", class: cls, onclick: fn }, label);
+    $("#inventory-body").replaceChildren(...rows.map((i) => {
+      const st = this.status(i); const pct = Math.min(100, Math.round((i.quantity / Math.max(1, i.reorderPoint * 3)) * 100));
+      return h("tr", {}, h("td", {}, h("b", {}, i.name), h("br"), h("span", { class: "muted" }, `${i.sku} · ${i.category} · ${i.location}`)),
+        h("td", { class: "lvl" }, h("div", { class: "meter" }, h("i", { class: st.split(" ")[0].toLowerCase(), style: `width:${pct}%` })), h("span", { class: "muted" }, `${i.quantity} on hand · reorder at ${i.reorderPoint}`)),
+        h("td", {}, h("span", { class: `badge ${st.split(" ")[0].toLowerCase()}` }, st)), h("td", { class: "num" }, App.usd(i.quantity * i.costCents)), h("td", {}, i.supplier),
+        h("td", { class: "actions" }, btn("Adjust", () => { $("#adjust-form").reset(); $("#adjust-sku").value = i.sku; $("#adjust-title").textContent = `Adjust ${i.name}`; $("#adjust-error").textContent = ""; $("#adjust-dialog").showModal(); }),
+          btn("Reorder", () => { const r = this.createPurchaseOrder({ lines: [{ sku: i.sku, quantity: i.reorderQty }], expectedVersion: this.version }); this.toast(r.ok ? `${r.order.id} placed (simulated) for ${i.name}.` : r.reason); }),
+          btn("Ask AI", () => App.ask(`What should I know about ${i.name} (${i.sku})? Check its recent movements and cover.`)),
+          btn("Remove", () => { const r = this.checkRemove({ sku: i.sku, expectedVersion: this.version }); if (!r.ok) { this.toast(r.reason); } else if (globalThis.confirm(`Remove ${i.name}? This cannot be undone.`)) { this.removeItem({ sku: i.sku, expectedVersion: this.version }); } }, "ghost sm danger")));
+    }));
+    $("#empty").hidden = rows.length > 0;
+    $("#po-list").replaceChildren(...this.orders.slice(0, document.body.dataset.page === "orders" ? 50 : 5).map((o) => h("li", {}, h("div", {}, h("b", {}, o.id), ` · ${o.supplier}`, h("br"), h("span", { class: "muted" }, `${o.lines.length} line(s) · ${App.usd(o.totalCents)}`)),
+      o.status === "Ordered" ? btn("Receive", () => { const r = this.receiveOrder({ id: o.id, expectedVersion: this.version }); this.toast(r.ok ? `${o.id} received into stock.` : r.reason); }) : h("span", { class: "badge in" }, "Received"))));
+    $("#activity").replaceChildren(...this.moves.slice(0, 7).map((m) => h("li", {}, h("code", {}, m.sku), h("b", { class: m.delta > 0 ? "pos" : "neg" }, ` ${m.delta > 0 ? "+" : ""}${m.delta}`), h("span", { class: "muted" }, ` ${m.reason} · ${m.at.slice(5, 10)}`))));
+    this.renderSuppliers();
+    this.renderOrderForm();
+  }
+
+  renderSuppliers() {
+    const box = document.querySelector("#supplier-cards");
+    if (!box) { return; }
+    const { h } = App; const by = {};
+    for (const i of this.items) {
+      const s = (by[i.supplier] ||= { name: i.supplier, items: 0, units: 0, cents: 0, low: 0, open: 0 });
+      s.items += 1; s.units += i.quantity; s.cents += i.quantity * i.costCents; s.low += i.quantity <= i.reorderPoint ? 1 : 0;
+    }
+    for (const o of this.orders.filter((x) => x.status === "Ordered")) { if (by[o.supplier]) { by[o.supplier].open += 1; } }
+    box.replaceChildren(...Object.values(by).map((s) => h("div", { class: "card sup" }, h("h2", {}, s.name, s.name === "Northwind Supply" ? h("span", { class: "badge in" }, "Linked site") : ""),
+      h("dl", { class: "stats" }, ...[["Items", s.items], ["Units on hand", s.units], ["Stock value", App.usd(s.cents)], ["Low or out of stock", s.low], ["Open orders", s.open]].flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, String(v))])),
+      h("div", { class: "row wrap" }, h("button", { type: "button", class: "ghost sm", "data-ask": `Plan a restock from ${s.name}: what should I order and what will it cost?` }, "✦ Plan restock"),
+        s.name === "Northwind Supply" ? h("button", { type: "button", class: "ghost sm", "data-ask": "Ask Northwind Supply for a quote on what I need to restock from them." }, "✦ Ask for a quote") : ""))));
+  }
+
+  renderOrderForm() {
+    if (!document.querySelector("#order-form")) { return; }
+    const { h } = App; const sel = document.querySelector("#po-supplier");
+    const suppliers = [...new Set(this.items.map((i) => i.supplier))];
+    const current = suppliers.includes(sel.value) ? sel.value : suppliers[0];
+    sel.replaceChildren(...suppliers.map((s) => h("option", { value: s }, s))); sel.value = current;
+    const need = Object.fromEntries(this.analyze().items.map((a) => [a.sku, a.suggestedOrderQuantity]));
+    document.querySelector("#po-lines").replaceChildren(...this.items.filter((i) => i.supplier === current).map((i) => h("label", { class: "pl" },
+      h("span", {}, h("b", {}, i.name), h("br"), h("span", { class: "muted" }, `${i.sku} · ${i.quantity} on hand · ${App.usd(i.costCents)} each`)),
+      h("input", { type: "number", min: "0", max: "100000", value: String(need[i.sku] || 0), "data-sku": i.sku, "aria-label": `Units of ${i.name}` }))));
+  }
+}
+
+// Start only on the site's page, so tests and the action bridge can import this file.
+if (typeof document !== "undefined" && document.body?.dataset.page) {
+  App.page = new App();
+  App.page.start();
+}
+
+{
+  "summary": "A sophisticated enterprise management interface utilizing a dark theme with vibrant gold accents, featuring modular data visualization, dense information tables, and technical typography for high-precision monitoring.",
+  "style": {
+    "description": "The 'SecretX' style essence is defined by its deep obsidian backgrounds (#000000) and layered translucent panels (rgba(15, 15, 15, 0.7)). It employs a 'Cyber-Industrial' aesthetic with a primary gold accent (#fac306) used for high-priority UI elements and status indicators. Typography is hierarchical: General Sans for UI headers and body text, while JetBrains Mono provides a technical feel for IDs, IPs, and code-like data. Micro-interactions include a rhythmic 'status-pulse' animation for active connections and a 'gold-glow' shadow effect for critical focus areas.",
+    "prompt": "Create a pixel-perfect design system based on a Dark Enterprise theme. \n- **Color Palette**: Primary Gold (#fac306), Pure Black (#000000), Surface Dark (#0f0f0f), Surface Elevated (#1a1a1a), Border Color (#262626), Secondary Text (#a3a3a3), and Emerald (#10b981) for success states.\n- **Typography**: Primary Font: 'General Sans' or 'Inter' (300, 400, 500, 600, 700 weight). Secondary Technical Font: 'JetBrains Mono' for serial numbers, IP addresses, and timestamps.\n- **Layout Components**: Glassmorphism panels using backdrop-filter: blur(12px) and 1px borders (#262626). Rounded corners at 16px (2xl) for cards and 8px (lg) for interactive elements.\n- **Animations**: A 'status-pulse' keyframe (0% { transform: scale(0.95); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.5; }) applied to status dots. Smooth transitions (300ms cubic-bezier(0.4, 0, 0.2, 1)) for hover states.\n- **Shadows**: Use a custom gold glow: 'box-shadow: 0 0 20px rgba(250, 195, 6, 0.15)' for elevated gold elements."
+  },
+  "layout_and_structure": {
+    "description": "The interface follows a tiered hierarchy: a fixed 64px top navigation bar, a high-level statistical overview grid, and a split-view content area comprising a fixed-width sidebar for filtering and a flexible main table for data management.",
+    "prompts": [
+      {
+        "part": "Navigation Bar",
+        "prompt": "Design a fixed top navigation (h-16) with 80% opacity black background and backdrop-blur. Include a left-aligned logo (8x8 gold square icon with black vector), a centered flex-row of links (text-sm, Zinc-400, hover:white), and a right-aligned profile section including a status pill ('Server: Online') with a pulsing gold dot."
+      },
+      {
+        "part": "Hero Header",
+        "prompt": "Create a page header with a max-width of 1600px. Left side: Display a category label in gold (#fac306) text-xs uppercase tracking-widest, followed by a H1 (text-4xl, bold, tracking-tight). Right side: Place a button group including a secondary Zinc-900 border button and a primary Gold (#fac306) solid button with a plus-circle icon and bold text."
+      },
+      {
+        "part": "Statistical Grid",
+        "prompt": "Implement a 5-column grid (responsive to 2 and 4 columns). Each card should have a 1px border (#white/5), 20px padding, and 16px corner radius. Feature a large icon (left) and status label (right) on the top row, with a large bold value (text-3xl) and descriptive label (text-xs uppercase Zinc-500) below. Include a P2P connectivity card with a mini-progress bar (h-1, gold fill)."
+      },
+      {
+        "part": "Filter Sidebar",
+        "prompt": "A 280px sidebar containing vertical filter groups. Group headers: text-xs bold uppercase tracking-widest in Zinc-500. Filter items: Flexbox layout with text-sm labels and technical counts (JetBrains Mono). Include custom checkbox inputs accented in Gold (#fac306). Add a security warning box at the bottom (bg-red-500/5, border-red-500/10) for alerts."
+      },
+      {
+        "part": "Data Management Table",
+        "prompt": "A dense interactive table with themed styling. Header: black/40 background, text-10px bold uppercase Zinc-500. Body: Divide rows with #white/5 borders. Each row features a 40x40 icon container with a status dot overlay. Include performance columns with mini-sparkline progress bars (h-1) for CPU/RAM usage. Action column: Fixed-width right-aligned group with a primary gold 'CONNECT' button and a three-dot menu icon."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Enterprise Auth Modal",
+      "description": "A high-security login overlay with glassmorphism and gold accents.",
+      "prompt": "Design a fixed overlay (bg-black/95) containing a max-w-md card (bg-zinc-900). Center a large gold square logo. Use input fields with bg-zinc-950 and border-white/10 that transition to border-gold (#fac306) on focus. Primary button: full-width, bg-gold (#fac306), black text, bold, with active:scale-95 transform. Include SSO options for Entra ID and Google with icon/label pairings."
+    },
+    {
+      "component": "Performance Sparkline",
+      "description": "Minimalist resource usage indicator for tables.",
+      "prompt": "Create a compact performance indicator. Top row: Label (e.g., CPU) left, value (e.g., 24%) right in text-[9px] bold uppercase. Bottom row: 4px height track (bg-zinc-950) with a colored fill (bg-gold or bg-red for high usage) representing the percentage width."
+    }
+  ]
+}

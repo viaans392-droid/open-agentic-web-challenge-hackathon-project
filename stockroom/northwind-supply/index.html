@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Northwind Supply electronics catalog with price breaks, availability and lead times.">
+    <title>Catalog · Northwind Supply</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="catalog">
+    <main id="top">
+      <header class="top"><div><h1>Northwind Supply</h1><p class="muted">Electronics wholesale. Quantity price breaks, quick lead times, indicative quotes.</p></div>
+        <div class="row"><a class="btn ghost" href="quote.html">Build a quote</a><button type="button" class="primary" data-open-assistant>✦ Sales desk</button></div></header>
+      <section class="card"><h2>Catalog <button type="button" class="spark" data-ask="What electronics do you sell, and which items have the best price breaks?" aria-label="Ask the sales desk about this">✦</button></h2>
+        <div class="scroll"><table><thead><tr><th>Item</th><th class="num">Available</th><th class="num">Lead time</th><th>Price by quantity</th><th></th></tr></thead><tbody id="catalog-body"></tbody></table></div></section>
+    </main>
+  </body>
+</html>

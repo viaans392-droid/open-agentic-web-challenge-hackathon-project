@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agent-trust",
+  "front_man": "agent_trust_assistant",
+  "available": false,
+  "reason": "Static browser bundle; a public MCP facade requires an application host."
+}

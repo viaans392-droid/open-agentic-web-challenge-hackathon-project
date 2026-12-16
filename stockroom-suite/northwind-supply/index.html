@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Northwind Supply: electronics wholesale with price breaks, lead times and quotes for people and AI agents.">
+    <title>Northwind Supply · Wholesale quotes</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <a class="logo" href="#top"><span class="mark">N</span> Northwind</a>
+      <nav aria-label="Main navigation"><a href="#top" class="on"><i class="n-inv"></i>Catalog</a><a href="#quote"><i class="n-po"></i>Get a quote</a><a href="#assistant" data-open-assistant><i class="n-ai"></i>Sales desk <kbd>Ctrl K</kbd></a></nav>
+      <div class="agentcard"><b>Open for agents</b><p>Other agent sites can ask this site for quotes, after their visitor agrees.</p><a href="agent-manifest.json">agent-manifest.json</a></div>
+    </aside>
+    <main id="top">
+      <header class="top"><div><h1>Northwind Supply</h1><p class="muted">Electronics wholesale. Quantity price breaks, quick lead times, indicative quotes.</p></div></header>
+      <section class="card"><h2>Catalog <button type="button" class="spark" data-ask="What electronics do you sell, and which items have the best price breaks?" aria-label="Ask the sales desk about this">✦</button></h2><div class="scroll"><table><thead><tr><th>Item</th><th class="num">Available</th><th class="num">Lead time</th><th>Price by quantity</th><th></th></tr></thead><tbody id="catalog-body"></tbody></table></div></section>
+      <section id="quote" class="card"><h2>Get a quote <button type="button" class="spark" data-ask="Help me work out what to order to get the best price per unit." aria-label="Ask the sales desk about this">✦</button></h2>
+        <form id="quote-form" class="row wrap"><select id="sku" aria-label="Item"></select><input id="qty" type="number" min="1" value="50" aria-label="Quantity" required><button class="primary">Price it</button><button type="button" id="quote-ai" class="ghost">✦ Ask the desk instead</button></form>
+        <div id="quote-out" role="status"></div><p class="muted">Quotes are indicative. This site takes no orders.</p></section>
+    </main>
+    <div id="scrim" class="scrim"></div>
+    <aside id="assistant" class="drawer" aria-labelledby="assistant-heading" aria-hidden="true">
+      <div class="drawer-head"><h2 id="assistant-heading">✦ Northwind sales desk</h2><button id="assistant-close" type="button" class="ghost sm" aria-label="Close the assistant">✕</button></div>
+      <p class="muted">Ask what we sell and what it costs at your quantities. The desk quotes; it cannot take orders. Every ✦ on the page opens it with a question about that part.</p>
+      <div class="chips" aria-label="Suggestions">
+        <button type="button" class="chip" data-ask="What electronics do you sell?">What do you sell?</button>
+        <button type="button" class="chip" data-ask="Quote 60 Wireless Mouse and 12 27in 4K Monitor.">Quote mice and monitors</button>
+        <button type="button" class="chip" data-ask="How long is delivery if I order 20 USB-C docks?">Delivery time for docks</button>
+      </div>
+      <p class="assistant-note">Your messages go to the LLM provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    </aside>
+    <button type="button" class="fab" data-open-assistant aria-label="Open the sales desk">✦ Ask the sales desk <kbd>Ctrl K</kbd></button>
+  </body>
+</html>

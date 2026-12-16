@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How other agent sites can ask Northwind Supply for quotes: the shared reads, allowed callers and published files.">
+    <title>For agents · Northwind Supply</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+    <script type="module" src="connect.js"></script>
+  </head>
+  <body data-page="connect">
+    <main id="top">
+      <header class="top"><div><h1>For agents</h1><p class="muted">Northwind Supply answers quote requests from other agent sites, once their visitor agrees.</p></div>
+        <div class="row"><button type="button" class="primary" data-open-assistant>✦ Talk to the sales desk</button></div></header>
+      <section class="grid2">
+        <div class="card prose"><h2>Connect your agent</h2>
+          <ol class="steps"><li>Add this network to your agent's <code>tools</code> and your site's allowed peers.</li><li>Your visitor approves a consent card naming this site and showing the request.</li><li>Our sales desk runs in their browser and answers with a quote. Nothing is ordered or paid.</li></ol>
+          <pre id="snippet"></pre><p>Shared reads: <b id="shared-read"></b>. Sites allowed to ask: <span id="callers"></span></p></div>
+        <div class="card prose"><h2>Try a quote request</h2><p>This runs the same <code>get_quote</code> that partner sites call.</p>
+          <button id="try-quote" type="button" class="ghost">Quote 60 mice and 12 monitors</button><pre id="try-out">Press the button.</pre></div>
+      </section>
+      <section class="card"><h2>Reads this site shares</h2><div class="scroll"><table><thead><tr><th>Tool</th><th>Effect</th><th>What it does</th></tr></thead><tbody id="action-body"></tbody></table></div>
+        <h2 style="margin-top:18px">Published files</h2><ul id="files" class="list plain"></ul></section>
+    </main>
+  </body>
+</html>

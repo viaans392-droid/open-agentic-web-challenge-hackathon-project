@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Every item with stock level, status, value and supplier. Search, sort, adjust, reorder and export.">
+    <title>Inventory · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="inventory">
+    <main id="top">
+      <header class="top"><div><h1>Inventory</h1><p class="muted">Every item, with its stock level, status and supplier.</p></div>
+        <div class="row"><button id="export-btn" type="button" class="ghost">Export CSV</button><button id="add-btn" type="button" class="primary">+ Add item</button></div></header>
+      <section id="inventory" class="card" aria-labelledby="inv-h">
+        <div class="row between wrap"><h2 id="inv-h">Items</h2>
+          <div class="row"><input id="search" type="search" placeholder="Search SKU, name, supplier…" aria-label="Search inventory">
+            <select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></div></div>
+        <form id="smart-form" class="smart" role="search"><input id="smart-input" type="text" maxlength="120" placeholder="✦ Ask in plain words, e.g. low stock items from Northwind" aria-label="Ask the assistant to filter or find items"><button class="ghost">Ask</button></form>
+        <div class="scroll"><table><thead><tr><th data-sort="name">Item</th><th data-sort="quantity">Stock level</th><th data-sort="status">Status</th><th class="num" data-sort="value">Value</th><th data-sort="supplier">Supplier</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+        <p id="empty" class="muted pad" hidden>No items match.</p>
+      </section>
+    <dialog id="add-dialog"><form id="add-form" method="dialog"><h2>Add item</h2>
+      <div class="fields">
+        <label>SKU<input name="sku" required maxlength="20"></label><label>Name<input name="name" required maxlength="80"></label>
+        <label>Category<input name="category" maxlength="60" value="General"></label><label>Supplier<input name="supplier" maxlength="60"></label>
+        <label>Opening stock<input name="quantity" type="number" min="0" value="0" required></label><label>Location<input name="location" maxlength="60"></label>
+        <label>Reorder at<input name="reorderPoint" type="number" min="0" value="10" required></label><label>Reorder quantity<input name="reorderQuantity" type="number" min="0" value="20" required></label>
+        <label>Unit cost ($)<input name="unitCost" type="number" min="0" step="0.01" value="0" required></label><label>Price ($)<input name="price" type="number" min="0" step="0.01" value="0" required></label>
+      </div><p id="add-error" class="error" role="alert"></p>
+      <div class="row end"><button type="button" id="add-ai" class="ghost">✦ Describe it to the assistant</button><button type="button" value="cancel" class="ghost">Cancel</button><button class="primary" value="ok">Add item</button></div></form></dialog>
+    <dialog id="adjust-dialog"><form id="adjust-form" method="dialog"><h2 id="adjust-title">Adjust stock</h2>
+      <input type="hidden" name="sku" id="adjust-sku">
+      <div class="fields"><label>Action<select name="mode"><option value="receive">Receive goods (+)</option><option value="issue">Issue goods (−)</option><option value="set">Set counted quantity</option></select></label>
+        <label>Quantity<input name="quantity" type="number" min="0" value="1" required></label><label class="wide">Reason<input name="reason" maxlength="120" placeholder="Optional"></label></div>
+      <p id="adjust-error" class="error" role="alert"></p>
+      <div class="row end"><button type="button" value="cancel" class="ghost">Cancel</button><button class="primary" value="ok">Save</button></div></form></dialog>
+    </main>
+  </body>
+</html>

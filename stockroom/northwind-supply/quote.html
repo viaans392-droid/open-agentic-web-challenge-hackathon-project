@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Price several items at your quantities: price breaks, availability, backorders and delivery time.">
+    <title>Quote builder · Northwind Supply</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="quote">
+    <main id="top">
+      <header class="top"><div><h1>Quote builder</h1><p class="muted">Price several items at once. Quotes are indicative and this site takes no orders.</p></div></header>
+      <section class="card"><h2>Your items <button type="button" class="spark" data-ask="Help me work out what to order to get the best price per unit." aria-label="Ask the sales desk about this">✦</button></h2>
+        <form id="quote-form"><div id="qlines"></div>
+          <div class="row wrap"><button type="button" id="add-line" class="ghost">+ Add a line</button><button class="primary">Price the quote</button><button type="button" id="quote-ai" class="ghost">✦ Ask the desk instead</button></div></form></section>
+      <section id="quote-out" class="card prose" role="status" aria-live="polite"><p>Your quote will appear here.</p></section>
+    </main>
+  </body>
+</html>

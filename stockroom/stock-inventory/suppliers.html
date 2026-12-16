@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Suppliers with the items they provide, stock value and open orders, plus the linked Northwind Supply site.">
+    <title>Suppliers · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="suppliers">
+    <main id="top">
+      <header class="top"><div><h1>Suppliers</h1><p class="muted">Who supplies what, how much stock sits with each, and what is on order.</p></div>
+        <div class="row"><button type="button" class="ghost" data-ask="Compare my suppliers: how much of my stock comes from each and where am I exposed?">✦ Compare suppliers</button></div></header>
+      <section id="supplier-cards" class="cards" aria-label="Suppliers"></section>
+      <section class="card prose"><h2>Linked partner site: Northwind Supply</h2>
+        <p>Northwind Supply runs its own agent network. When you ask the assistant for a quote, it asks that site after you approve a consent card showing the site and the request. Only quotes are exchanged; nothing is ordered or paid.</p>
+        <div class="row wrap"><button id="partner-check" type="button" class="ghost">Check the connection</button><button type="button" class="ghost" data-ask="Ask Northwind Supply for a quote on what I need to restock from them.">✦ Ask for a quote</button></div>
+        <p id="partner-out" class="muted" role="status"></p></section>
+    </main>
+  </body>
+</html>

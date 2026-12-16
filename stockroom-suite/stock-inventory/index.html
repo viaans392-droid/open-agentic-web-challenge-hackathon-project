@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Stockroom: a stock inventory dashboard with low-stock insights, purchase orders and an AI assistant that runs in your browser.">
+    <title>Stockroom · Inventory dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <a class="logo" href="#top"><span class="mark">S</span> Stockroom</a>
+      <nav aria-label="Main navigation">
+        <a href="#top" class="on" aria-current="page"><i class="n-dash"></i>Dashboard</a><a href="#inventory"><i class="n-inv"></i>Inventory</a><a href="orders.html"><i class="n-po"></i>Purchase orders</a><a href="suppliers.html"><i class="n-sup"></i>Suppliers</a><a href="reports.html"><i class="n-rep"></i>Reports</a><a href="#assistant" data-open-assistant><i class="n-ai"></i>Assistant <kbd>Ctrl K</kbd></a><a href="agents.html"><i class="n-agent"></i>For agents</a>
+      </nav>
+      <div class="agentcard">
+        <b>Agent-ready site</b>
+        <p>Published for AI agents following the Open Agentic Web spec.</p>
+        <a href="agent-manifest.json">agent-manifest.json</a><a href="agentic_web_base_network.json">agentic_web_base_network.json</a>
+      </div>
+    </aside>
+    <main id="top">
+      <header class="top">
+        <div><h1>Inventory dashboard</h1><p class="muted">Stock levels, sales pace and restocking, with an assistant that can act on them.</p></div>
+        <div class="row"><button id="export-btn" type="button" class="ghost">Export CSV</button><button id="reset-btn" type="button" class="ghost">Reset demo data</button><button id="ask-btn" type="button" class="ghost" data-open-assistant>✦ Assistant</button><button id="add-btn" type="button" class="primary">+ Add item</button></div>
+      </header>
+      <noscript>Please enable JavaScript to use the dashboard.</noscript>
+      <section id="kpis" class="kpis" aria-label="Key figures"></section>
+      <section class="grid3">
+        <div class="card"><h2>Stock health <button type="button" class="spark" data-ask="Explain my stock health and what I should fix first." aria-label="Ask the assistant about this">✦</button></h2><div id="health" class="health"></div></div>
+        <div class="card"><h2>Stock value by category <button type="button" class="spark" data-ask="Which categories hold the most value, and are any over- or under-stocked?" aria-label="Ask the assistant about this">✦</button></h2><div id="cat-chart" class="bars"></div></div>
+        <div class="card insight"><h2>✦ Restock insights</h2><ul id="insights" class="list"></ul>
+          <button type="button" class="light" data-ask="Which items need restocking, how many should I order and from which supplier?">Plan my restock with the assistant</button></div>
+      </section>
+      <section class="card"><h2>Stock movement, last 14 days <button type="button" class="spark" data-ask="What do the last 14 days of stock movements tell you?" aria-label="Ask the assistant about this">✦</button><span class="legend"><i class="in"></i>in <i class="out"></i>out</span></h2><div id="flow-chart" class="flow"></div></section>
+      <section id="inventory" class="card" aria-labelledby="inv-h">
+        <div class="row between wrap"><h2 id="inv-h">Inventory</h2>
+          <div class="row"><input id="search" type="search" placeholder="Search SKU, name, supplier…" aria-label="Search inventory">
+            <select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option>In stock</option><option>Low stock</option><option>Out of stock</option></select></div></div>
+        <form id="smart-form" class="smart" role="search"><input id="smart-input" type="text" maxlength="120" placeholder="✦ Ask in plain words, e.g. low stock items from Northwind" aria-label="Ask the assistant to filter or find items"><button class="ghost">Ask</button></form>
+        <div class="scroll"><table><thead><tr><th data-sort="name">Item</th><th data-sort="quantity">Stock level</th><th data-sort="status">Status</th><th class="num" data-sort="value">Value</th><th data-sort="supplier">Supplier</th><th></th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+        <p id="empty" class="muted pad" hidden>No items match.</p>
+      </section>
+      <section id="orders" class="grid2">
+        <div class="card"><h2>Purchase orders <a class="btnlink" href="orders.html">All orders</a> <button type="button" class="spark" data-ask="Review my open purchase orders. Is anything missing, late or worth changing?" aria-label="Ask the assistant about this">✦</button></h2><ul id="po-list" class="list"></ul><p class="muted pad">Supplier sites (see <a href="suppliers.html">Suppliers</a>): <a id="supplier-link" href="http://127.0.0.1:8082/" target="_blank" rel="noopener">Northwind Supply</a>. The assistant can ask it for quotes after you agree.</p></div>
+        <div class="card"><h2>Recent activity <button type="button" class="spark" data-ask="Look at the recent stock movements and flag anything unusual." aria-label="Ask the assistant about this">✦</button></h2><ul id="activity" class="list plain"></ul></div>
+      </section>
+    </main>
+    <div id="scrim" class="scrim"></div>
+    <aside id="assistant" class="drawer" aria-labelledby="assistant-heading" aria-hidden="true">
+      <div class="drawer-head"><h2 id="assistant-heading">✦ Stockroom assistant</h2><button id="assistant-close" type="button" class="ghost sm" aria-label="Close the assistant">✕</button></div>
+      <p class="muted">Five agents work behind this chat: a router, a restock planner, an analyst, an inventory clerk and an order desk. Every ✦ on the page opens it with a question about that part.</p>
+      <div class="chips" aria-label="Suggestions">
+        <button type="button" class="chip" data-ask="Which item will run out first, and how fast is it selling?">Which item runs out first?</button>
+        <button type="button" class="chip" data-ask="Show me only the low stock items.">Show low stock only</button>
+        <button type="button" class="chip" data-ask="Ask Northwind Supply for a quote on what I need to restock from them.">Get a supplier quote</button>
+        <button type="button" class="chip" data-ask="Give me a short summary of the inventory's health.">Summarise inventory health</button>
+      </div>
+      <p class="assistant-note">Your messages and this page's inventory data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </aside>
+    <button type="button" class="fab" data-open-assistant aria-label="Open the assistant">✦ Ask the assistant <kbd>Ctrl K</kbd></button>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="add-dialog"><form id="add-form" method="dialog"><h2>Add item</h2>
+      <div class="fields">
+        <label>SKU<input name="sku" required maxlength="20"></label><label>Name<input name="name" required maxlength="80"></label>
+        <label>Category<input name="category" maxlength="60" value="General"></label><label>Supplier<input name="supplier" maxlength="60"></label>
+        <label>Opening stock<input name="quantity" type="number" min="0" value="0" required></label><label>Location<input name="location" maxlength="60"></label>
+        <label>Reorder at<input name="reorderPoint" type="number" min="0" value="10" required></label><label>Reorder quantity<input name="reorderQuantity" type="number" min="0" value="20" required></label>
+        <label>Unit cost ($)<input name="unitCost" type="number" min="0" step="0.01" value="0" required></label><label>Price ($)<input name="price" type="number" min="0" step="0.01" value="0" required></label>
+      </div><p id="add-error" class="error" role="alert"></p>
+      <div class="row end"><button type="button" id="add-ai" class="ghost">✦ Describe it to the assistant</button><button type="button" value="cancel" class="ghost">Cancel</button><button class="primary" value="ok">Add item</button></div></form></dialog>
+    <dialog id="adjust-dialog"><form id="adjust-form" method="dialog"><h2 id="adjust-title">Adjust stock</h2>
+      <input type="hidden" name="sku" id="adjust-sku">
+      <div class="fields"><label>Action<select name="mode"><option value="receive">Receive goods (+)</option><option value="issue">Issue goods (−)</option><option value="set">Set counted quantity</option></select></label>
+        <label>Quantity<input name="quantity" type="number" min="0" value="1" required></label><label class="wide">Reason<input name="reason" maxlength="120" placeholder="Optional"></label></div>
+      <p id="adjust-error" class="error" role="alert"></p>
+      <div class="row end"><button type="button" value="cancel" class="ghost">Cancel</button><button class="primary" value="ok">Save</button></div></form></dialog>
+  </body>
+</html>

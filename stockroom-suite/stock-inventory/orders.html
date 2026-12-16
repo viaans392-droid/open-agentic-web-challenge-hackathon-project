@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Every purchase order, open or received, with its lines and totals.">
+    <title>Purchase orders · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script type="module" src="pages.js"></script>
+  </head>
+  <body data-page="orders">
+    <aside class="side">
+      <a class="logo" href="index.html"><span class="mark">S</span> Stockroom</a>
+      <nav aria-label="Main navigation"><a href="index.html"><i class="n-dash"></i>Dashboard</a><a href="index.html#inventory"><i class="n-inv"></i>Inventory</a><a href="orders.html" class="on" aria-current="page"><i class="n-po"></i>Purchase orders</a><a href="suppliers.html"><i class="n-sup"></i>Suppliers</a><a href="reports.html"><i class="n-rep"></i>Reports</a><a href="index.html#assistant"><i class="n-ai"></i>Assistant <kbd>Ctrl K</kbd></a><a href="agents.html"><i class="n-agent"></i>For agents</a></nav>
+      <div class="agentcard">
+        <b>Agent-ready site</b>
+        <p>Published for AI agents following the Open Agentic Web spec.</p>
+        <a href="agent-manifest.json">agent-manifest.json</a><a href="agentic_web_base_network.json">agentic_web_base_network.json</a>
+      </div>
+    </aside>
+    <main id="top">
+      <header class="top"><div><h1>Purchase orders</h1><p class="muted">All orders with their lines. Place and receive them on the dashboard or ask the assistant; every order here is simulated.</p></div><div class="row"><a class="btnlink" href="index.html?ask=Help%20me%20with%20the%20purchase%20orders%20page.#assistant">✦ Assistant</a></div></header>
+      <noscript>Please enable JavaScript to use this page.</noscript>
+      <section id="kpis" class="kpis" aria-label="Key figures"></section>
+      <section class="card"><div class="row between wrap"><h2>Orders</h2><div class="row"><label class="muted">Status <select id="order-status" aria-label="Filter orders by status"><option value="all">All</option><option value="Ordered">Open</option><option value="Received">Received</option></select></label><a class="btnlink" href="index.html#orders">Place or receive on the dashboard</a></div></div>
+        <div class="scroll"><table><thead><tr><th>Order</th><th>Supplier</th><th>Lines</th><th class="num">Total</th><th>Status</th><th></th></tr></thead><tbody id="order-body"></tbody></table></div>
+        <p id="order-empty" class="muted pad" hidden>No orders match.</p></section>
+      <p class="muted foot">The assistant lives on the <a href="index.html#assistant">dashboard</a>. Questions from this page open it there, typed in and not sent.</p>
+    </main>
+  </body>
+</html>

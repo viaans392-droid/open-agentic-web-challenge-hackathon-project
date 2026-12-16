@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Stock levels, value, sales pace and restocking insights, with an AI assistant on every part.">
+    <title>Dashboard · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <main id="top">
+      <header class="top"><div><h1>Dashboard</h1><p class="muted">Stock levels, sales pace and restocking, with an assistant that can act on them.</p></div>
+        <div class="row"><a class="btn ghost" href="inventory.html#add">+ Add item</a><button type="button" class="primary" data-open-assistant>✦ Assistant</button></div></header>
+      <noscript>Please enable JavaScript to use the dashboard.</noscript>
+      <section id="kpis" class="kpis" aria-label="Key figures"></section>
+      <section class="grid3">
+        <div class="card"><h2>Stock health <button type="button" class="spark" data-ask="Explain my stock health and what I should fix first." aria-label="Ask the assistant about this">✦</button></h2><div id="health" class="health"></div></div>
+        <div class="card"><h2>Stock value by category <button type="button" class="spark" data-ask="Which categories hold the most value, and are any over- or under-stocked?" aria-label="Ask the assistant about this">✦</button></h2><div id="cat-chart" class="bars"></div></div>
+        <div class="card insight"><h2>✦ Restock insights</h2><ul id="insights" class="list"></ul>
+          <button type="button" class="light" data-ask="Which items need restocking, how many should I order and from which supplier?">Plan my restock with the assistant</button></div>
+      </section>
+      <section class="card"><h2>Stock movement, last 14 days <button type="button" class="spark" data-ask="What do the last 14 days of stock movements tell you?" aria-label="Ask the assistant about this">✦</button><span class="legend"><i class="in"></i>in <i class="out"></i>out</span></h2><div id="flow-chart" class="flow"></div></section>
+      <section class="grid2">
+        <div class="card"><h2>Recent activity <button type="button" class="spark" data-ask="Look at the recent stock movements and flag anything unusual." aria-label="Ask the assistant about this">✦</button></h2><ul id="activity" class="list plain"></ul></div>
+        <div class="card"><h2>Quick actions</h2><div class="quick">
+          <a class="btn ghost" href="inventory.html#add">+ Add an item</a><a class="btn ghost" href="orders.html">Place a purchase order</a><a class="btn ghost" href="suppliers.html">See suppliers</a><a class="btn ghost" href="agents.html">See the agents</a>
+          <button type="button" class="ghost" data-ask="Which items are low or out of stock, and what do I need to reorder?">✦ What should I reorder?</button></div></div>
+      </section>
+    </main>
+  </body>
+</html>

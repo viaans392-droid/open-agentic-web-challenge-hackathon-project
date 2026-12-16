@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create simulated purchase orders per supplier, receive deliveries into stock and review open orders.">
+    <title>Purchase orders · Stockroom</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body data-page="orders">
+    <main id="top">
+      <header class="top"><div><h1>Purchase orders</h1><p class="muted">Orders are simulated: nothing is sent to a supplier. Receiving an order adds its units to stock.</p></div>
+        <div class="row"><button type="button" class="ghost" data-ask="Ask Northwind Supply for a quote on what I need to restock from them.">✦ Get a supplier quote</button></div></header>
+      <section class="grid2">
+        <div class="card"><h2>New purchase order <button type="button" class="spark" data-ask="Which items should I order, how many and from which supplier?" aria-label="Ask the assistant about this">✦</button></h2>
+          <form id="order-form"><label class="fl">Supplier<select id="po-supplier"></select></label>
+            <div id="po-lines"></div><p class="muted">Quantities start at the suggested amount from the last 14 days of sales. Set 0 to leave an item out.</p>
+            <div class="row end"><button class="primary">Place order</button></div></form></div>
+        <div class="card"><h2>All orders <button type="button" class="spark" data-ask="Review my open purchase orders. Is anything missing, late or worth changing?" aria-label="Ask the assistant about this">✦</button></h2><ul id="po-list" class="list"></ul></div>
+      </section>
+    </main>
+  </body>
+</html>

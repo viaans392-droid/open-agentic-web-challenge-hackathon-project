@@ -1,0 +1,76 @@
+{
+  "brand": "Northwind Supply Sales Desk",
+  "networks": [
+    {
+      "name": "northwind_supply",
+      "front_man": "supplier_desk",
+      "hocon": "./northwind_supply_network.json",
+      "description": "Ask Northwind Supply what it sells and what it costs: price breaks, availability and lead times for given quantities. Quotes only; no orders.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What electronics do you sell?",
+        "Quote 60 Wireless Mouse and 12 27in 4K Monitor.",
+        "How long is delivery if I order 20 USB-C docks?",
+        "Can I place an order with you?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northwind_supply",
+    "front_man": "supplier_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4f46e5"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northwind_supply",
+        "front_man": "supplier_desk",
+        "aliases": [
+          "northwind_supply",
+          "supplier_desk"
+        ],
+        "url": "northwind_supply"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_catalog",
+      "get_quote"
+    ]
+  }
+}
