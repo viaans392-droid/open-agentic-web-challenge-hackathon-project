@@ -1,1 +1,0 @@
-script.js, site-actions.js, agentic_web_base.hocon, agent-manifest.json (filled in from the repo's template), index.html, styles.css, tests/inventory.test.mjs and README.md.
