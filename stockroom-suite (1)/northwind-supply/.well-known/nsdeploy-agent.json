@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "northwind_supply",
-  "front_man": "supplier_desk",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}
